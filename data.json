@@ -1,0 +1,70 @@
+{
+  "lastUpdated": "Dec 2026",
+  "exchangeRate": 5,
+  "dowrySaved": 1000000,
+  "dowryTarget": 1000000,
+  "homeSaved": 300000,
+  "homeTarget": 3000000,
+  "monthlyDca": 50000,
+  "houseSaleAmount": 1000000,
+  "houseSaleReceived": false,
+  "transparencyTags": [
+    {
+      "id": "tag-1",
+      "title": "Dowry 1M THB",
+      "status": "Liquid Savings / Ready"
+    },
+    {
+      "id": "tag-2",
+      "title": "Home Base 300k THB",
+      "status": "Cash & High-Yield"
+    },
+    {
+      "id": "tag-3",
+      "title": "Monthly DCA",
+      "status": "Automated Transfer"
+    }
+  ],
+  "checkins": [
+    {
+      "id": "ci-2026-12",
+      "month": "2026-12",
+      "dca": 50000,
+      "freelance": 25000,
+      "highlight": "Home Fund Kickoff · ฿300,000",
+      "note": "Home Fund kickoff — 300,000 THB saved | DCA 50k | Freelance 25k. Ready for 2027."
+    },
+    {
+      "id": "ci-2026-11",
+      "month": "2026-11",
+      "dca": 0,
+      "freelance": 0,
+      "highlight": "Dowry Completed · ฿1,000,000",
+      "note": "Dowry milestone completed (1,000,000 THB / ~200,000 RMB) in 11 months."
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-init-home-2026-12",
+      "date": "2026-12-01",
+      "fund": "home",
+      "type": "deposit",
+      "category": "other",
+      "amount": 300000,
+      "note": "Home Fund kickoff base savings",
+      "appliedToBalance": false,
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "tx-init-dowry-2026-11",
+      "date": "2026-11-30",
+      "fund": "dowry",
+      "type": "deposit",
+      "category": "other",
+      "amount": 1000000,
+      "note": "Dowry Fund completed (1 Jan – Nov 2026)",
+      "appliedToBalance": false,
+      "createdAt": "2026-11-30T00:00:00.000Z"
+    }
+  ]
+}

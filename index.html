@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Future Roadmap — Step by step, month by month</title>
+  <style>
+    /* ========================================================================
+       1. RESET & DESIGN TOKENS (100% Self-Contained, Zero External Requests)
+       ======================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4EFE7;
+      --border-soft: #EAE3D9;
+      --sage: #4A6B5D;
+      --sage-dark: #3B574B;
+      --sage-light: #EBF2EE;
+      --gold: #C69C6D;
+      --gold-dark: #A67E50;
+      --gold-light: #F7EFE5;
+      --text-main: #2C2C2A;
+      --text-muted: #6E6A63;
+      --danger: #B85450;
+      --danger-bg: #FDF2F2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 2px 14px rgba(44, 44, 42, 0.035);
+      --font-serif: Georgia, 'Iowan Old Style', 'Songti SC', 'STSong', 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    /* ========================================================================
+       2. LAYOUT & HEADER
+       ======================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 0;
+    }
+
+    @media (min-width: 720px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      border: 1px solid rgba(74, 107, 93, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.3rem;
+      }
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    @media (min-width: 720px) {
+      .header-controls {
+        justify-content: flex-end;
+      }
+    }
+
+    /* Navigation Tabs */
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    @media (min-width: 720px) {
+      .nav-pills {
+        flex: none;
+      }
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Language Switcher */
+    .lang-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      padding: 5px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+    }
+
+    .lang-btn.active {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .lang-mobile {
+      display: inline-flex;
+    }
+
+    .lang-desktop {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .lang-mobile {
+        display: none;
+      }
+      .lang-desktop {
+        display: inline-flex;
+      }
+    }
+
+    /* ========================================================================
+       3. DRAFT BANNER & MAIN SECTIONS
+       ======================================================================== */
+    .draft-banner {
+      display: none;
+      background: var(--gold-light);
+      border-bottom: 1px solid rgba(198, 156, 109, 0.35);
+      padding: 10px 0;
+    }
+
+    .draft-banner.visible {
+      display: block;
+    }
+
+    .draft-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .draft-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .draft-text {
+      font-size: 0.82rem;
+      color: #7A5A32;
+      font-weight: 500;
+    }
+
+    .draft-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    main {
+      padding: 24px 0 48px;
+    }
+
+    @media (min-width: 640px) {
+      main {
+        padding: 32px 0 64px;
+      }
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========================================================================
+       4. CARDS, TYPOGRAPHY & BADGES
+       ======================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 28px;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-sage {
+      background: var(--sage-light);
+      color: var(--sage);
+    }
+
+    .badge-gold {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+    }
+
+    .badge-neutral {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-top {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2.3rem;
+      }
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 1.6rem;
+      }
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Progress Bars */
+    .overall-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .overall-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .overall-header {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--border-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-track.sm {
+      height: 9px;
+    }
+
+    .progress-fill-sage {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sage), #6A907F);
+      border-radius: var(--radius-pill);
+      transition: width 0.5s ease;
+    }
+
+    .progress-fill-gold {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #D8B489);
+      border-radius: var(--radius-pill);
+      transition: width 0.5s ease;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Goal Cards */
+    .goal-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .goal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .goal-amount-thb {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .goal-amount-rmb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .track-record-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+
+    .track-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+    }
+
+    .track-dashed {
+      flex: 1;
+      border-top: 2px dashed rgba(74, 107, 93, 0.35);
+      min-width: 20px;
+    }
+
+    /* ========================================================================
+       5. INTERACTIVE SVG CHART & SCENARIO TOGGLE
+       ======================================================================== */
+    .chart-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .chart-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .scenario-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .scenario-group {
+        width: auto;
+        min-width: 310px;
+      }
+    }
+
+    .scenario-btn {
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .scenario-btn.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border-soft);
+    }
+
+    .scenario-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .scenario-rate {
+      font-size: 0.68rem;
+      opacity: 0.85;
+      display: block;
+    }
+
+    .chart-summary-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .chart-summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .summary-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+    }
+
+    .summary-pill.highlight {
+      background: var(--sage-light);
+      border-color: rgba(74, 107, 93, 0.2);
+      color: var(--sage);
+    }
+
+    .svg-chart-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      user-select: none;
+    }
+
+    .svg-chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(44, 44, 42, 0.96);
+      color: #FAF7F2;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      min-width: 160px;
+      max-width: 220px;
+      opacity: 0;
+      transform: translate(-50%, -100%);
+      transition: opacity 0.15s ease;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--bg-subtle);
+    }
+
+    @media (min-width: 640px) {
+      .milestone-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .milestone-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      min-width: 0;
+    }
+
+    /* ========================================================================
+       6. TRANSPARENCY TAGS & TIMELINE
+       ======================================================================== */
+    .tags-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .tags-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .tag-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -30px;
+      top: 18px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      background: var(--sage);
+    }
+
+    .timeline-dot.gold {
+      background: var(--gold);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .timeline-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 3px 9px;
+      border-radius: 8px;
+      color: var(--text-main);
+    }
+
+    .timeline-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.88rem;
+      color: #4A4843;
+      word-break: break-word;
+    }
+
+    /* ========================================================================
+       7. UPDATE PROGRESS FORMS & BUTTONS
+       ======================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+    }
+
+    .btn-dark {
+      background: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #40403D;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 7px 12px;
+      font-size: 0.76rem;
+    }
+
+    .btn-danger:hover {
+      background: #FBE4E4;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.76rem;
+    }
+
+    .publish-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .publish-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: var(--sage);
+      background: #FFFFFF;
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #D4CCC1;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--sage);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--sage);
+    }
+
+    .manage-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+    }
+
+    @media (min-width: 600px) {
+      .manage-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Transaction Log Styles */
+    .tx-summary-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tx-filter-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .tx-filter-bar {
+        grid-template-columns: 1fr 1fr 1.5fr;
+      }
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      transition: border-color 0.2s ease;
+    }
+
+    .tx-item:hover {
+      border-color: rgba(74, 107, 93, 0.35);
+    }
+
+    @media (min-width: 640px) {
+      .tx-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tx-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .tx-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .tx-right {
+        justify-content: flex-end;
+      }
+    }
+
+    .tx-amount {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .tx-amount.deposit {
+      color: var(--sage);
+    }
+
+    .tx-amount.withdrawal {
+      color: var(--danger);
+    }
+
+    .tx-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--bg-cream);
+      border: 1px dashed var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    /* Footer & Toast */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 24px 0;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      left: 16px;
+      z-index: 60;
+      max-width: 380px;
+      margin-left: auto;
+      background: var(--text-main);
+      color: #FAF7F2;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====================================================================== -->
+  <!-- TOP NAVIGATION HEADER                                                  -->
+  <!-- ====================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-row">
+          <div class="brand-left">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <span class="brand-title" data-i18n="brandTitle">Our Future Roadmap</span>
+          </div>
+
+          <!-- Mobile Language Switcher -->
+          <div class="lang-group lang-mobile" role="group" aria-label="Language">
+            <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+            <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+            <button class="lang-btn" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <nav class="nav-pills" aria-label="Main views">
+            <button id="tab-roadmap" class="nav-btn active" onclick="switchTab('roadmap')" data-i18n="navRoadmap">Roadmap</button>
+            <button id="tab-transactions" class="nav-btn" onclick="switchTab('transactions')" data-i18n="navTransactions">Transactions</button>
+            <button id="tab-update" class="nav-btn" onclick="switchTab('update')" data-i18n="navUpdate">Update Progress</button>
+          </nav>
+
+          <!-- Desktop Language Switcher -->
+          <div class="lang-group lang-desktop" role="group" aria-label="Language">
+            <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+            <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+            <button class="lang-btn" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- LOCAL DRAFT BANNER (Shown only when local edits exist)                 -->
+  <!-- ====================================================================== -->
+  <div id="draft-banner" class="draft-banner">
+    <div class="container">
+      <div class="draft-inner">
+        <span class="draft-text" data-i18n="draftBannerText">
+          Viewing local draft — download data.json and push to GitHub to publish.
+        </span>
+        <div class="draft-actions">
+          <button class="btn btn-primary btn-sm" onclick="downloadJson()" data-i18n="btnDownloadJson">Download data.json</button>
+          <button class="btn btn-outline btn-sm" onclick="resetToPublished()" data-i18n="btnResetDraft">Reset to Published</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MAIN CONTENT                                                           -->
+  <!-- ====================================================================== -->
+  <main class="container">
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 1: ROADMAP (VIEWER DASHBOARD)                                   -->
+    <!-- ==================================================================== -->
+    <div id="view-roadmap" class="view-section">
+
+      <!-- 1. Hero & Overall Combined Progress -->
+      <section class="card">
+        <div class="hero-top">
+          <div>
+            <span class="badge badge-gold">
+              <span class="dot" style="background: var(--gold);"></span>
+              <span data-i18n="lastUpdated">Last updated</span>:
+              <strong id="ui-last-updated">Dec 2026</strong>
+            </span>
+            <h1 class="hero-title" data-i18n="brandTitle">Our Future Roadmap</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              Step by step, month by month — building our future with clarity and consistency.
+            </p>
+          </div>
+          <span class="badge badge-neutral tabular">
+            1 RMB ≈ <strong id="ui-rate-pill" style="color: var(--text-main);">5.0</strong> THB
+          </span>
+        </div>
+
+        <div class="overall-box">
+          <div class="overall-header">
+            <div>
+              <strong style="font-size: 0.92rem;" data-i18n="overallTitle">Overall Combined Progress</strong>
+              <span style="font-size: 0.78rem; color: var(--text-muted); margin-left: 6px;" data-i18n="overallSub">(Dowry + Home Fund)</span>
+            </div>
+            <div style="text-align: left;" class="tabular">
+              <div>
+                <strong id="ui-combined-saved-thb" style="font-size: 1.35rem; color: var(--sage);">฿1,300,000</strong>
+                <span style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="of">of</span>
+                <strong id="ui-combined-target-thb" style="font-size: 0.92rem;">฿4,000,000</strong>
+              </div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">
+                <span id="ui-combined-saved-rmb">≈ ¥260,000 RMB</span> /
+                <span id="ui-combined-target-rmb">≈ ¥800,000 RMB</span> ·
+                <strong id="ui-combined-pct" style="color: var(--sage);">32.5%</strong>
+              </div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="ui-combined-bar" class="progress-fill-sage" style="width: 32.5%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Two Side-by-Side Goal Cards -->
+      <section class="grid-2">
+        <!-- Goal 1: Dowry Fund -->
+        <article class="card goal-card">
+          <div>
+            <div class="goal-header">
+              <div>
+                <h2 class="section-title" data-i18n="dowryTitle">Dowry Fund</h2>
+                <p class="section-sub" data-i18n="dowryTimeline">1 Jan 2026 – Nov 2026 (11 months)</p>
+              </div>
+              <span class="badge badge-sage" data-i18n="badgeCompleted">✓ Completed</span>
+            </div>
+
+            <div class="tabular" style="margin: 14px 0;">
+              <div class="goal-amount-thb" id="ui-dowry-saved-thb">฿1,000,000</div>
+              <div class="goal-amount-rmb">
+                <span id="ui-dowry-saved-rmb">≈ ¥200,000 RMB</span>
+                <span style="opacity: 0.7;">(<span id="ui-dowry-pct">100%</span>)</span>
+              </div>
+            </div>
+
+            <div class="progress-track sm">
+              <div id="ui-dowry-bar" class="progress-fill-sage" style="width: 100%;"></div>
+            </div>
+
+            <div class="track-record-box">
+              <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage);" data-i18n="trackRecordTitle">
+                Track Record · Promise Kept
+              </div>
+              <div class="track-line">
+                <div>
+                  <strong>1 Jan 2026</strong>
+                  <div style="font-size: 0.7rem; color: var(--text-muted);" data-i18n="trackStart">Started</div>
+                </div>
+                <div class="track-dashed"></div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--sage);">Nov 2026</strong>
+                  <div style="font-size: 0.7rem; color: var(--text-muted);" data-i18n="trackEnd">100% Met</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Goal 2: Home Fund -->
+        <article class="card goal-card">
+          <div>
+            <div class="goal-header">
+              <div>
+                <h2 class="section-title" data-i18n="homeTitle">Home Fund</h2>
+                <p class="section-sub" data-i18n="homeTargetSub">Target: End of Dec 2028</p>
+              </div>
+              <span class="badge badge-gold" data-i18n="badgeInProgress">In Progress</span>
+            </div>
+
+            <div class="tabular" style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 14px 0;">
+              <div>
+                <div class="goal-amount-thb" id="ui-home-saved-thb">฿300,000</div>
+                <div class="goal-amount-rmb" id="ui-home-saved-rmb">≈ ¥60,000 RMB</div>
+              </div>
+              <div style="text-align: right; font-size: 0.78rem; color: var(--text-muted);">
+                <div><span data-i18n="of">of</span> <strong id="ui-home-target-thb" style="color: var(--text-main);">฿3,000,000</strong></div>
+                <div id="ui-home-target-rmb">≈ ¥600,000 RMB</div>
+              </div>
+            </div>
+
+            <div class="progress-track sm">
+              <div id="ui-home-bar" class="progress-fill-gold" style="width: 10%;"></div>
+            </div>
+
+            <div class="tabular" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 0.78rem;">
+              <strong id="ui-home-pct" style="color: var(--gold-dark);">10.0%</strong>
+              <span style="color: var(--text-muted);">
+                <span data-i18n="monthsRemaining">Remaining</span>:
+                <strong id="ui-months-remaining" style="color: var(--text-main);">24</strong>
+                <span data-i18n="monthsUnit">months</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Interactive SVG Home Fund Projection Chart -->
+      <section class="card">
+        <div class="chart-header">
+          <div>
+            <h2 class="section-title" data-i18n="chartTitle">Home Fund Projection (2026 – 2028)</h2>
+            <p class="section-sub" data-i18n="chartSub">25-month roadmap · hover or tap any point to inspect</p>
+          </div>
+
+          <div class="scenario-group" role="group" aria-label="Freelance Scenario">
+            <button id="sc-conservative" class="scenario-btn" onclick="setScenario('conservative')">
+              <span class="scenario-name" data-i18n="scConservative">Conservative</span>
+              <span class="scenario-rate tabular">฿20k<span data-i18n="perMo">/mo</span></span>
+            </button>
+            <button id="sc-base" class="scenario-btn active" onclick="setScenario('base')">
+              <span class="scenario-name" data-i18n="scBase">Base</span>
+              <span class="scenario-rate tabular">฿25k<span data-i18n="perMo">/mo</span></span>
+            </button>
+            <button id="sc-optimistic" class="scenario-btn" onclick="setScenario('optimistic')">
+              <span class="scenario-name" data-i18n="scOptimistic">Optimistic</span>
+              <span class="scenario-rate tabular">฿30k<span data-i18n="perMo">/mo</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-summary-strip tabular">
+          <div class="summary-pill">
+            <span style="color: var(--text-muted);" data-i18n="projDec2028">Projected Dec 2028</span>
+            <div style="text-align: right;">
+              <strong id="ui-proj-end-thb">฿3,100,000</strong>
+              <span id="ui-proj-end-rmb" style="color: var(--text-muted); font-size: 0.74rem; margin-left: 4px;">(≈ ¥620,000)</span>
+            </div>
+          </div>
+          <div class="summary-pill highlight">
+            <span data-i18n="estCompletion">Projected Completion</span>
+            <strong id="ui-est-completion">Nov 2028</strong>
+          </div>
+        </div>
+
+        <!-- Pure Interactive SVG Chart -->
+        <div class="svg-chart-wrap" id="svg-chart-wrap">
+          <div id="chart-tooltip" class="chart-tooltip tabular"></div>
+          <svg id="projection-svg" viewBox="0 0 760 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Home Fund Projection Chart"></svg>
+        </div>
+
+        <div class="milestone-strip tabular">
+          <div class="milestone-card">
+            <span class="dot" style="background: var(--gold);"></span>
+            <div>
+              <strong style="display: block;" data-i18n="msHouse">Feb 2027 · House Sale (+฿1M)</strong>
+              <span id="ui-ms-house-rmb" style="color: var(--text-muted);">≈ +¥200,000 RMB</span>
+            </div>
+          </div>
+          <div class="milestone-card">
+            <span class="dot" style="background: #8AA899;"></span>
+            <div>
+              <strong style="display: block;" data-i18n="msMidway">Dec 2027 · Midway Checkpoint</strong>
+              <span id="ui-ms-midway" style="color: var(--text-muted);">฿2,200,000 (≈ ¥440,000)</span>
+            </div>
+          </div>
+          <div class="milestone-card" style="background: var(--sage-light); border-color: rgba(74, 107, 93, 0.2);">
+            <span class="dot" style="background: var(--sage);"></span>
+            <div>
+              <strong style="display: block; color: var(--sage);" data-i18n="msGoal">Dec 2028 · ฿3,000,000 Goal</strong>
+              <span id="ui-ms-goal-rmb" style="color: var(--sage);">≈ ¥600,000 RMB</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Income Engine Breakdown (3 Cards) -->
+      <section>
+        <div style="margin-bottom: 14px;">
+          <h2 class="section-title" data-i18n="engineTitle">Income Engine Breakdown</h2>
+          <p class="section-sub" data-i18n="engineSub">Three clear, realistic pillars funding 2027 – 2028</p>
+        </div>
+
+        <div class="grid-3 tabular">
+          <!-- Pillar 1: Monthly DCA -->
+          <div class="card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <span class="badge badge-sage" style="margin-bottom: 10px;" data-i18n="pillar1Tag">Automated</span>
+              <h3 style="font-size: 1rem; font-weight: 700;" data-i18n="pillar1Title">Monthly DCA</h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;" data-i18n="pillar1Desc">Consistent monthly discipline for 24 months</p>
+              <div style="margin-top: 14px;">
+                <div style="font-size: 1.25rem; font-weight: 700;" id="ui-pillar-dca-thb">฿50,000<span style="font-size: 0.76rem; font-weight: 400; color: var(--text-muted);" data-i18n="perMo">/mo</span></div>
+                <div style="font-size: 0.76rem; color: var(--text-muted);" id="ui-pillar-dca-rmb">≈ ¥10,000 RMB/mo</div>
+              </div>
+            </div>
+            <div style="padding-top: 10px; border-top: 1px solid var(--bg-subtle); display: flex; justify-content: space-between; font-size: 0.76rem;">
+              <span style="color: var(--text-muted);" data-i18n="total24m">24-month total</span>
+              <strong style="color: var(--sage);" id="ui-pillar-dca-24m">฿1,200,000</strong>
+            </div>
+          </div>
+
+          <!-- Pillar 2: House Sale -->
+          <div class="card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <span id="ui-house-status-badge" class="badge badge-gold" style="margin-bottom: 10px;" data-i18n="statusPending">Pending · Est. Feb 2027</span>
+              <h3 style="font-size: 1rem; font-weight: 700;" data-i18n="pillar2Title">House Sale to Sister</h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;" data-i18n="pillar2Desc">Scheduled one-time lump sum</p>
+              <div style="margin-top: 14px;">
+                <div style="font-size: 1.25rem; font-weight: 700;" id="ui-pillar-house-thb">+฿1,000,000</div>
+                <div style="font-size: 0.76rem; color: var(--text-muted);" id="ui-pillar-house-rmb">≈ +¥200,000 RMB</div>
+              </div>
+            </div>
+            <div style="padding-top: 10px; border-top: 1px solid var(--bg-subtle); display: flex; justify-content: space-between; font-size: 0.76rem;">
+              <span style="color: var(--text-muted);" data-i18n="lumpSum">One-time lump sum</span>
+              <strong style="color: var(--gold-dark);">Feb 2027</strong>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Freelancing -->
+          <div class="card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <span class="badge badge-neutral" style="margin-bottom: 10px;" data-i18n="pillar3Tag">Side Projects</span>
+              <h3 style="font-size: 1rem; font-weight: 700;" data-i18n="pillar3Title">Freelancing Income</h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;" data-i18n="pillar3Desc">Steady monthly freelance earnings</p>
+              <div style="margin-top: 14px;">
+                <div style="font-size: 1.25rem; font-weight: 700;">฿20k – ฿30k<span style="font-size: 0.76rem; font-weight: 400; color: var(--text-muted);" data-i18n="perMo">/mo</span></div>
+                <div style="font-size: 0.76rem; color: var(--text-muted);" id="ui-pillar-fl-rmb">≈ ¥4,000 – ¥6,000 RMB/mo</div>
+              </div>
+            </div>
+            <div style="padding-top: 10px; border-top: 1px solid var(--bg-subtle); display: flex; justify-content: space-between; font-size: 0.76rem;">
+              <span style="color: var(--text-muted);" data-i18n="total24m">24-month total</span>
+              <strong>฿480k – ฿720k</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Fund Transparency & Storage Tags -->
+      <section class="card">
+        <h2 class="section-title" data-i18n="transTitle">Fund Transparency & Storage</h2>
+        <p class="section-sub" data-i18n="transSub">Clear overview of where each fund is held — liquid, safe, and ready</p>
+        <div id="ui-tags-grid" class="tags-grid"></div>
+      </section>
+
+      <!-- 6. Monthly Check-in Log (Timeline) -->
+      <section class="card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <div>
+            <h2 class="section-title" data-i18n="logTitle">Monthly Check-in Log</h2>
+            <p class="section-sub" data-i18n="logSub">Consistent monthly updates showing every step forward</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('update')">+ <span data-i18n="navUpdate">Update Progress</span></button>
+        </div>
+        <div id="ui-timeline" class="timeline"></div>
+      </section>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 2: TRANSACTION LOG (ADD & INSPECT ALL TRANSACTIONS)             -->
+    <!-- ==================================================================== -->
+    <div id="view-transactions" class="view-section hidden">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+        <div>
+          <h1 class="hero-title" style="margin-top: 0;" data-i18n="txPageTitle">Transaction Log</h1>
+          <p class="section-sub" data-i18n="txPageSub">Record every deposit or withdrawal with full history and automatic balance sync</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadJson()" data-i18n="btnDownloadJson">Download data.json</button>
+      </div>
+
+      <!-- Transaction Summary Strip -->
+      <section class="grid-3 tabular">
+        <div class="tx-summary-card">
+          <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;" data-i18n="txSummaryInflow">Total Deposits</span>
+          <strong id="ui-tx-total-in" style="font-size: 1.35rem; color: var(--sage);">+฿1,300,000</strong>
+          <span id="ui-tx-total-in-rmb" style="font-size: 0.76rem; color: var(--text-muted);">≈ ¥260,000 RMB</span>
+        </div>
+        <div class="tx-summary-card">
+          <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;" data-i18n="txSummaryOutflow">Total Withdrawals</span>
+          <strong id="ui-tx-total-out" style="font-size: 1.35rem; color: var(--danger);">฿0</strong>
+          <span id="ui-tx-total-out-rmb" style="font-size: 0.76rem; color: var(--text-muted);">≈ ¥0 RMB</span>
+        </div>
+        <div class="tx-summary-card" style="background: var(--sage-light); border-color: rgba(74, 107, 93, 0.22);">
+          <span style="font-size: 0.76rem; color: var(--sage); font-weight: 600;" data-i18n="txSummaryNet">Net Logged</span>
+          <strong id="ui-tx-net" style="font-size: 1.35rem; color: var(--sage);">฿1,300,000</strong>
+          <span style="font-size: 0.76rem; color: var(--sage);">
+            <strong id="ui-tx-count">0</strong> <span data-i18n="txCountUnit">transactions</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Add Transaction Form -->
+      <section class="card">
+        <h2 class="section-title" data-i18n="txAddTitle">Add Transaction</h2>
+        <p class="section-sub" data-i18n="txAddSub">Log a new deposit or withdrawal into Dowry Fund or Home Fund</p>
+
+        <form id="form-transaction" class="form-grid" onsubmit="addTransaction(event)">
+          <div class="field">
+            <label for="tx-date" data-i18n="txLblDate">Date</label>
+            <input type="date" id="tx-date" class="input tabular" required />
+          </div>
+          <div class="field">
+            <label for="tx-fund" data-i18n="txLblFund">Fund</label>
+            <select id="tx-fund" class="input">
+              <option value="home" data-i18n="homeTitle">Home Fund</option>
+              <option value="dowry" data-i18n="dowryTitle">Dowry Fund</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tx-type" data-i18n="txLblType">Type</label>
+            <select id="tx-type" class="input">
+              <option value="deposit" data-i18n="txTypeDeposit">Deposit (+)</option>
+              <option value="withdrawal" data-i18n="txTypeWithdrawal">Withdrawal (-)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tx-category" data-i18n="txLblCategory">Category</label>
+            <select id="tx-category" class="input">
+              <option value="dca" data-i18n="txCatDca">Monthly DCA</option>
+              <option value="freelance" data-i18n="txCatFreelance">Freelance</option>
+              <option value="house_sale" data-i18n="txCatHouseSale">House Sale</option>
+              <option value="bonus" data-i18n="txCatBonus">Bonus / Gift</option>
+              <option value="other" data-i18n="txCatOther">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tx-amount" data-i18n="txLblAmount">Amount (THB)</label>
+            <input type="number" id="tx-amount" class="input tabular" min="1" step="100" placeholder="50000" required />
+          </div>
+          <div class="field">
+            <label for="tx-note" data-i18n="txLblNote">Note (optional)</label>
+            <input type="text" id="tx-note" class="input" placeholder="e.g. Monthly transfer to savings" />
+          </div>
+
+          <div class="field field-full">
+            <label class="checkbox-row">
+              <input type="checkbox" id="tx-autoupdate" checked />
+              <span data-i18n="txLblAutoUpdate">Auto-update selected fund balance (Home / Dowry Saved)</span>
+            </label>
+          </div>
+
+          <div class="field field-full" style="align-items: flex-end;">
+            <button type="submit" class="btn btn-primary" data-i18n="txBtnAdd">+ Add Transaction</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Transaction History List -->
+      <section class="card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <div>
+            <h2 class="section-title" data-i18n="txHistoryTitle">Transaction History</h2>
+            <p class="section-sub" data-i18n="txHistorySub">All recorded entries sorted by most recent date</p>
+          </div>
+        </div>
+
+        <div class="tx-filter-bar">
+          <select id="tx-filter-fund" class="input" onchange="renderTransactions()">
+            <option value="all" data-i18n="txFilterAllFunds">All Funds</option>
+            <option value="home" data-i18n="homeTitle">Home Fund</option>
+            <option value="dowry" data-i18n="dowryTitle">Dowry Fund</option>
+          </select>
+          <select id="tx-filter-type" class="input" onchange="renderTransactions()">
+            <option value="all" data-i18n="txFilterAllTypes">All Types</option>
+            <option value="deposit" data-i18n="txTypeDeposit">Deposit (+)</option>
+            <option value="withdrawal" data-i18n="txTypeWithdrawal">Withdrawal (-)</option>
+          </select>
+          <input type="text" id="tx-filter-search" class="input" oninput="renderTransactions()" placeholder="Search note or category..." />
+        </div>
+
+        <div id="ui-tx-list" class="tx-list"></div>
+      </section>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- VIEW 3: UPDATE PROGRESS (EDITOR + GITHUB data.json WORKFLOW)         -->
+    <!-- ==================================================================== -->
+    <div id="view-update" class="view-section hidden">
+      <div>
+        <h1 class="hero-title" style="margin-top: 0;" data-i18n="updateTitle">Update Progress</h1>
+        <p class="section-sub" data-i18n="updateSub">Edit numbers, log a monthly check-in, and export data.json to publish on GitHub</p>
+      </div>
+
+      <!-- 1. Prominent Publish to GitHub (data.json) Card -->
+      <section class="card" style="background: linear-gradient(135deg, #FFFFFF 0%, #F4EFE7 100%); border-color: rgba(74, 107, 93, 0.28);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <span class="badge badge-sage" style="margin-bottom: 8px;">GitHub / EdgeOne / Cloudflare Pages</span>
+            <h2 class="section-title" data-i18n="publishTitle">Publish to GitHub (data.json)</h2>
+            <p class="section-sub" data-i18n="publishSub">
+              Download data.json and commit it next to index.html in your repo so everyone sees your latest progress.
+            </p>
+          </div>
+        </div>
+
+        <div class="publish-actions">
+          <button type="button" class="btn btn-primary" onclick="downloadJson()" data-i18n="btnDownloadJson">Download data.json</button>
+          <button type="button" id="btn-copy-json" class="btn btn-dark" onclick="copyJson()" data-i18n="btnCopyJson">Copy JSON</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('import-file-input').click()" data-i18n="btnImportJson">Import data.json</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)" />
+        </div>
+      </section>
+
+      <!-- 2. Editable Core Numbers -->
+      <section class="card">
+        <h2 class="section-title" data-i18n="coreNumbersTitle">Core Numbers & Settings</h2>
+        <p class="section-sub" data-i18n="coreNumbersSub">Changes save immediately to your local draft</p>
+
+        <form id="form-core" class="form-grid" onsubmit="saveCoreNumbers(event)">
+          <div class="field">
+            <label for="f-dowry-saved" data-i18n="lblDowrySaved">Dowry Saved (THB)</label>
+            <input type="number" id="f-dowry-saved" class="input tabular" min="0" step="10000" required />
+          </div>
+          <div class="field">
+            <label for="f-dowry-target" data-i18n="lblDowryTarget">Dowry Target (THB)</label>
+            <input type="number" id="f-dowry-target" class="input tabular" min="0" step="10000" required />
+          </div>
+          <div class="field">
+            <label for="f-home-saved" data-i18n="lblHomeSaved">Home Fund Saved (THB)</label>
+            <input type="number" id="f-home-saved" class="input tabular" min="0" step="5000" required />
+          </div>
+          <div class="field">
+            <label for="f-home-target" data-i18n="lblHomeTarget">Home Fund Target (THB)</label>
+            <input type="number" id="f-home-target" class="input tabular" min="0" step="10000" required />
+          </div>
+          <div class="field">
+            <label for="f-dca" data-i18n="lblMonthlyDca">Monthly DCA Plan (THB)</label>
+            <input type="number" id="f-dca" class="input tabular" min="0" step="1000" required />
+          </div>
+          <div class="field">
+            <label for="f-house-amt" data-i18n="lblHouseAmt">House Sale Amount (THB)</label>
+            <input type="number" id="f-house-amt" class="input tabular" min="0" step="10000" required />
+          </div>
+          <div class="field">
+            <label for="f-rate" data-i18n="lblExchangeRate">Exchange Rate (THB per 1 RMB)</label>
+            <input type="number" id="f-rate" class="input tabular" min="0.1" step="0.05" required />
+          </div>
+          <div class="field">
+            <label for="f-last-updated" data-i18n="lblLastUpdated">Last Updated Label</label>
+            <input type="text" id="f-last-updated" class="input" placeholder="Dec 2026" />
+          </div>
+
+          <div class="field field-full">
+            <div class="toggle-row">
+              <div>
+                <strong style="font-size: 0.86rem; display: block;" data-i18n="lblHouseReceived">House Sale Received</strong>
+                <span style="font-size: 0.76rem; color: var(--text-muted);" data-i18n="lblHouseReceivedDesc">
+                  Turn on once the lump sum arrives (updates status badge & projection).
+                </span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="f-house-received" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field field-full" style="align-items: flex-end;">
+            <button type="submit" class="btn btn-primary" data-i18n="btnSaveNumbers">Save Core Numbers</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Add Monthly Check-in + Manage Existing Check-ins -->
+      <section class="grid-2">
+        <div class="card">
+          <h2 class="section-title" data-i18n="addCheckinTitle">Add Monthly Check-in</h2>
+          <form id="form-checkin" class="form-grid" style="grid-template-columns: 1fr;" onsubmit="addCheckin(event)">
+            <div class="field">
+              <label for="ci-month" data-i18n="lblMonth">Month</label>
+              <input type="month" id="ci-month" class="input tabular" value="2027-01" required />
+            </div>
+            <div class="form-grid" style="margin-top: 0;">
+              <div class="field">
+                <label for="ci-dca" data-i18n="lblDcaAmt">DCA (THB)</label>
+                <input type="number" id="ci-dca" class="input tabular" value="50000" min="0" step="1000" />
+              </div>
+              <div class="field">
+                <label for="ci-freelance" data-i18n="lblFreelanceAmt">Freelance (THB)</label>
+                <input type="number" id="ci-freelance" class="input tabular" value="25000" min="0" step="1000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ci-note" data-i18n="lblNote">Short Note (optional)</label>
+              <input type="text" id="ci-note" class="input" placeholder="Consistent step forward this month..." />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="ci-autoadd" checked />
+              <span data-i18n="lblAutoAdd">Auto-add DCA + Freelance to Home Fund Saved</span>
+            </label>
+            <div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="btnAddCheckin">Add Check-in</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" data-i18n="manageCheckinsTitle">Existing Check-ins</h2>
+          <div id="ui-manage-checkins" style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;"></div>
+        </div>
+      </section>
+
+      <!-- 4. Manage Transparency Tags -->
+      <section class="card">
+        <h2 class="section-title" data-i18n="manageTagsTitle">Manage Transparency Tags</h2>
+        <form id="form-tag" class="form-grid" onsubmit="addTag(event)">
+          <div class="field">
+            <label for="tag-title" data-i18n="lblTagTitle">Fund Title</label>
+            <input type="text" id="tag-title" class="input" placeholder="e.g. Dowry 1M THB" required />
+          </div>
+          <div class="field">
+            <label for="tag-status" data-i18n="lblTagStatus">Status / Storage</label>
+            <input type="text" id="tag-status" class="input" placeholder="e.g. Liquid Savings / Ready" required />
+          </div>
+          <div class="field field-full" style="align-items: flex-end;">
+            <button type="submit" class="btn btn-dark" data-i18n="btnAddTag">Add Transparency Tag</button>
+          </div>
+        </form>
+
+        <div id="ui-manage-tags" style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" data-i18n="footerQuote">
+      Built with transparency, consistency, and care for our shared future.
+    </div>
+  </footer>
+
+  <!-- Toast Message Box (Never uses alert/confirm) -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span style="color: #8FB8A4; font-weight: 700;">✓</span>
+    <span id="toast-text">Saved</span>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- PURE VANILLA JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)                   -->
+  <!-- ====================================================================== -->
+  <script>
+    // ========================================================================
+    // 1. EMBEDDED DEFAULT DATA (Fallback if ./data.json is not present)
+    // ========================================================================
+    const DEFAULT_DATA = {
+      lastUpdated: "Dec 2026",
+      exchangeRate: 5.0,
+      dowrySaved: 1000000,
+      dowryTarget: 1000000,
+      homeSaved: 300000,
+      homeTarget: 3000000,
+      monthlyDca: 50000,
+      houseSaleAmount: 1000000,
+      houseSaleReceived: false,
+      transparencyTags: [
+        { id: "tag-1", title: "Dowry 1M THB", status: "Liquid Savings / Ready" },
+        { id: "tag-2", title: "Home Base 300k THB", status: "Cash & High-Yield" },
+        { id: "tag-3", title: "Monthly DCA", status: "Automated Transfer" }
+      ],
+      checkins: [
+        {
+          id: "ci-2026-12",
+          month: "2026-12",
+          dca: 50000,
+          freelance: 25000,
+          highlight: "Home Fund Kickoff · ฿300,000",
+          note: "Home Fund kickoff — 300,000 THB saved | DCA 50k | Freelance 25k. Ready for 2027."
+        },
+        {
+          id: "ci-2026-11",
+          month: "2026-11",
+          dca: 0,
+          freelance: 0,
+          highlight: "Dowry Completed · ฿1,000,000",
+          note: "Dowry milestone completed (1,000,000 THB / ~200,000 RMB) in 11 months."
+        }
+      ],
+      transactions: [
+        {
+          id: "tx-init-home-2026-12",
+          date: "2026-12-01",
+          fund: "home",
+          type: "deposit",
+          category: "other",
+          amount: 300000,
+          note: "Home Fund kickoff base savings",
+          appliedToBalance: false,
+          createdAt: "2026-12-01T00:00:00.000Z"
+        },
+        {
+          id: "tx-init-dowry-2026-11",
+          date: "2026-11-30",
+          fund: "dowry",
+          type: "deposit",
+          category: "other",
+          amount: 1000000,
+          note: "Dowry Fund completed (1 Jan – Nov 2026)",
+          appliedToBalance: false,
+          createdAt: "2026-11-30T00:00:00.000Z"
+        }
+      ]
+    };
+
+    const DRAFT_STORAGE_KEY = "our_future_roadmap_draft_v1";
+
+    const ROADMAP_MONTHS = [
+      "2026-12",
+      "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06",
+      "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12",
+      "2028-01", "2028-02", "2028-03", "2028-04", "2028-05", "2028-06",
+      "2028-07", "2028-08", "2028-09", "2028-10", "2028-11", "2028-12"
+    ];
+
+    let publishedData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let hasLocalDraft = false;
+    let currentLang = "en";
+    let currentTab = "roadmap";
+    let currentScenario = "base"; // 'conservative' | 'base' | 'optimistic'
+
+    // ========================================================================
+    // 2. TRANSLATIONS (EN / 中文 / Português)
+    // ========================================================================
+    const I18N = {
+      en: {
+        brandTitle: "Our Future Roadmap",
+        heroSubtitle: "Step by step, month by month — building our future with clarity and consistency.",
+        navRoadmap: "Roadmap",
+        navTransactions: "Transactions",
+        navUpdate: "Update Progress",
+        draftBannerText: "Viewing local draft — download data.json and push to GitHub to publish.",
+        btnDownloadJson: "Download data.json",
+        btnCopyJson: "Copy JSON",
+        btnCopied: "Copied!",
+        btnImportJson: "Import data.json",
+        btnResetDraft: "Reset to Published",
+        lastUpdated: "Last updated",
+        overallTitle: "Overall Combined Progress",
+        overallSub: "(Dowry + Home Fund)",
+        of: "of",
+        dowryTitle: "Dowry Fund",
+        dowryTimeline: "1 Jan 2026 – Nov 2026 (11 months)",
+        badgeCompleted: "✓ Completed",
+        trackRecordTitle: "Track Record · Promise Kept",
+        trackStart: "Started",
+        trackEnd: "100% Met",
+        homeTitle: "Home Fund",
+        homeTargetSub: "Target: End of Dec 2028",
+        badgeInProgress: "In Progress",
+        monthsRemaining: "Remaining",
+        monthsUnit: "months",
+        chartTitle: "Home Fund Projection (2026 – 2028)",
+        chartSub: "25-month roadmap · hover or tap any point to inspect",
+        scConservative: "Conservative",
+        scBase: "Base",
+        scOptimistic: "Optimistic",
+        perMo: "/mo",
+        projDec2028: "Projected Dec 2028",
+        estCompletion: "Projected Completion",
+        msHouse: "Feb 2027 · House Sale (+฿1M)",
+        msMidway: "Dec 2027 · Midway Checkpoint",
+        msGoal: "Dec 2028 · ฿3,000,000 Goal",
+        engineTitle: "Income Engine Breakdown",
+        engineSub: "Three clear, realistic pillars funding 2027 – 2028",
+        pillar1Tag: "Automated",
+        pillar1Title: "Monthly DCA",
+        pillar1Desc: "Consistent monthly discipline for 24 months",
+        pillar2Title: "House Sale to Sister",
+        pillar2Desc: "Scheduled one-time lump sum",
+        pillar3Tag: "Side Projects",
+        pillar3Title: "Freelancing Income",
+        pillar3Desc: "Steady monthly freelance earnings",
+        statusPending: "Pending · Est. Feb 2027",
+        statusReceived: "✓ Received",
+        total24m: "24-month total",
+        lumpSum: "One-time lump sum",
+        transTitle: "Fund Transparency & Storage",
+        transSub: "Clear overview of where each fund is held — liquid, safe, and ready",
+        logTitle: "Monthly Check-in Log",
+        logSub: "Consistent monthly updates showing every step forward",
+        updateTitle: "Update Progress",
+        updateSub: "Edit numbers, log a monthly check-in, and export data.json to publish on GitHub",
+        publishTitle: "Publish to GitHub (data.json)",
+        publishSub: "Download data.json and commit it next to index.html in your repo so everyone sees your latest progress.",
+        coreNumbersTitle: "Core Numbers & Settings",
+        coreNumbersSub: "Changes save immediately to your local draft",
+        lblDowrySaved: "Dowry Saved (THB)",
+        lblDowryTarget: "Dowry Target (THB)",
+        lblHomeSaved: "Home Fund Saved (THB)",
+        lblHomeTarget: "Home Fund Target (THB)",
+        lblMonthlyDca: "Monthly DCA Plan (THB)",
+        lblHouseAmt: "House Sale Amount (THB)",
+        lblExchangeRate: "Exchange Rate (THB per 1 RMB)",
+        lblLastUpdated: "Last Updated Label",
+        lblHouseReceived: "House Sale Received",
+        lblHouseReceivedDesc: "Turn on once the lump sum arrives (updates status badge & projection).",
+        btnSaveNumbers: "Save Core Numbers",
+        addCheckinTitle: "Add Monthly Check-in",
+        lblMonth: "Month",
+        lblDcaAmt: "DCA (THB)",
+        lblFreelanceAmt: "Freelance (THB)",
+        lblNote: "Short Note (optional)",
+        lblAutoAdd: "Auto-add DCA + Freelance to Home Fund Saved",
+        btnAddCheckin: "Add Check-in",
+        manageCheckinsTitle: "Existing Check-ins",
+        manageTagsTitle: "Manage Transparency Tags",
+        lblTagTitle: "Fund Title",
+        lblTagStatus: "Status / Storage",
+        btnAddTag: "Add Transparency Tag",
+        btnDelete: "Delete",
+        ttProjected: "Projected",
+        ttTargetLine: "฿3M Target",
+        ttHouseMilestone: "House Sale (+฿1M)",
+        ttGoalReached: "Goal Reached!",
+        toastSaved: "Saved to local draft.",
+        toastDownloaded: "data.json downloaded!",
+        toastImported: "Imported data.json successfully.",
+        toastInvalidJson: "Invalid JSON file format.",
+        toastReset: "Reset to published data.",
+        toastDeleted: "Item removed.",
+        txPageTitle: "Transaction Log",
+        txPageSub: "Record every deposit or withdrawal with full history and automatic balance sync",
+        txSummaryInflow: "Total Deposits",
+        txSummaryOutflow: "Total Withdrawals",
+        txSummaryNet: "Net Logged",
+        txCountUnit: "transactions",
+        txAddTitle: "Add Transaction",
+        txAddSub: "Log a new deposit or withdrawal into Dowry Fund or Home Fund",
+        txLblDate: "Date",
+        txLblFund: "Fund",
+        txLblType: "Type",
+        txTypeDeposit: "Deposit (+)",
+        txTypeWithdrawal: "Withdrawal (-)",
+        txLblCategory: "Category",
+        txCatDca: "Monthly DCA",
+        txCatFreelance: "Freelance",
+        txCatHouseSale: "House Sale",
+        txCatBonus: "Bonus / Gift",
+        txCatOther: "Other",
+        txLblAmount: "Amount (THB)",
+        txLblNote: "Note (optional)",
+        txLblAutoUpdate: "Auto-update selected fund balance (Home / Dowry Saved)",
+        txBtnAdd: "+ Add Transaction",
+        txHistoryTitle: "Transaction History",
+        txHistorySub: "All recorded entries sorted by most recent date",
+        txFilterAllFunds: "All Funds",
+        txFilterAllTypes: "All Types",
+        txSearchPlaceholder: "Search note or category...",
+        txEmpty: "No transactions match your filter yet.",
+        txSyncedBadge: "Synced",
+        toastTxAdded: "Transaction recorded to local draft.",
+        toastTxDeleted: "Transaction deleted.",
+        footerQuote: "Built with transparency, consistency, and care for our shared future."
+      },
+      zh: {
+        brandTitle: "我们的未来路线图",
+        heroSubtitle: "一步一个脚印，每月稳步前行——清晰、坚定地规划我们的未来。",
+        navRoadmap: "进度总览",
+        navTransactions: "交易记录",
+        navUpdate: "更新进度",
+        draftBannerText: "当前为本地草稿 — 请下载 data.json 并推送到 GitHub 以正式发布。",
+        btnDownloadJson: "下载 data.json",
+        btnCopyJson: "复制 JSON",
+        btnCopied: "已复制！",
+        btnImportJson: "导入 data.json",
+        btnResetDraft: "恢复已发布版本",
+        lastUpdated: "最后更新",
+        overallTitle: "未来基金总进度",
+        overallSub: "（彩礼 + 购房基金）",
+        of: "/",
+        dowryTitle: "彩礼基金",
+        dowryTimeline: "2026年1月1日 – 2026年11月（11个月）",
+        badgeCompleted: "✓ 已完成",
+        trackRecordTitle: "履约记录 · 说到做到",
+        trackStart: "开始储蓄",
+        trackEnd: "100% 达成",
+        homeTitle: "购房基金",
+        homeTargetSub: "目标：2028年12月底",
+        badgeInProgress: "进行中",
+        monthsRemaining: "剩余时间",
+        monthsUnit: "个月",
+        chartTitle: "购房基金预测曲线 (2026 – 2028)",
+        chartSub: "25个月路线图 · 悬停或点击节点查看详情",
+        scConservative: "保守",
+        scBase: "基准",
+        scOptimistic: "乐观",
+        perMo: "/月",
+        projDec2028: "2028年12月预计总额",
+        estCompletion: "预计达成月份",
+        msHouse: "2027年2月 · 售房款 (+฿100万)",
+        msMidway: "2027年12月 · 中期里程碑",
+        msGoal: "2028年12月 · ฿300万目标",
+        engineTitle: "资金来源构成",
+        engineSub: "2027 – 2028年三大清晰、稳健的资金支柱",
+        pillar1Tag: "自动定投",
+        pillar1Title: "每月定投 (DCA)",
+        pillar1Desc: "连续24个月坚持固定储蓄",
+        pillar2Title: "出售房屋给姐妹",
+        pillar2Desc: "计划中的一次性大额入账",
+        pillar3Tag: "副业项目",
+        pillar3Title: "自由职业收入",
+        pillar3Desc: "稳定的每月额外项目收入",
+        statusPending: "待到账 · 预计2027年2月",
+        statusReceived: "✓ 已到账",
+        total24m: "24个月累计",
+        lumpSum: "一次性入账",
+        transTitle: "资金透明度与存放状态",
+        transSub: "清晰展示每笔资金的存放方式——安全、灵活、随时可用",
+        logTitle: "每月打卡记录",
+        logSub: "每月如实更新，见证共同迈出的每一步",
+        updateTitle: "更新进度",
+        updateSub: "修改数据、添加月度打卡，并导出 data.json 推送至 GitHub",
+        publishTitle: "发布到 GitHub (data.json)",
+        publishSub: "下载 data.json 并放在仓库的 index.html 同级目录中提交，即可同步更新给所有人。",
+        coreNumbersTitle: "核心数据与设置",
+        coreNumbersSub: "修改将自动保存到本地草稿",
+        lblDowrySaved: "已存彩礼 (THB)",
+        lblDowryTarget: "彩礼目标 (THB)",
+        lblHomeSaved: "已存购房基金 (THB)",
+        lblHomeTarget: "购房基金目标 (THB)",
+        lblMonthlyDca: "每月定投计划 (THB)",
+        lblHouseAmt: "售房款金额 (THB)",
+        lblExchangeRate: "参考汇率 (1 RMB 兑换 THB)",
+        lblLastUpdated: "最后更新标签",
+        lblHouseReceived: "售房款已到账",
+        lblHouseReceivedDesc: "款项到账后开启（自动更新状态徽章与预测曲线）。",
+        btnSaveNumbers: "保存核心数据",
+        addCheckinTitle: "添加月度打卡",
+        lblMonth: "月份",
+        lblDcaAmt: "定投 (THB)",
+        lblFreelanceAmt: "副业 (THB)",
+        lblNote: "简短备注（选填）",
+        lblAutoAdd: "自动将定投 + 副业累加至已存购房基金",
+        btnAddCheckin: "添加打卡",
+        manageCheckinsTitle: "已有打卡记录",
+        manageTagsTitle: "管理透明度标签",
+        lblTagTitle: "资金名称",
+        lblTagStatus: "存放状态",
+        btnAddTag: "添加透明度标签",
+        btnDelete: "删除",
+        ttProjected: "预计累计",
+        ttTargetLine: "฿300万 目标",
+        ttHouseMilestone: "售房款 (+฿100万)",
+        ttGoalReached: "达成目标！",
+        toastSaved: "已保存到本地草稿。",
+        toastDownloaded: "data.json 已下载！",
+        toastImported: "已成功导入 data.json。",
+        toastInvalidJson: "JSON 文件格式无效。",
+        toastReset: "已恢复为已发布数据。",
+        toastDeleted: "已删除该条记录。",
+        txPageTitle: "交易记录 (Log)",
+        txPageSub: "记录每一笔存入或支出，完整留痕并自动同步基金余额",
+        txSummaryInflow: "累计存入",
+        txSummaryOutflow: "累计支出",
+        txSummaryNet: "记录净额",
+        txCountUnit: "笔记录",
+        txAddTitle: "新增交易记录",
+        txAddSub: "向彩礼基金或购房基金添加存入或支出记录",
+        txLblDate: "日期",
+        txLblFund: "所属基金",
+        txLblType: "类型",
+        txTypeDeposit: "存入 (+)",
+        txTypeWithdrawal: "支出 (-)",
+        txLblCategory: "分类",
+        txCatDca: "每月定投",
+        txCatFreelance: "自由职业",
+        txCatHouseSale: "售房款",
+        txCatBonus: "奖金 / 礼金",
+        txCatOther: "其他",
+        txLblAmount: "金额 (THB)",
+        txLblNote: "备注（选填）",
+        txLblAutoUpdate: "自动同步更新所选基金余额（购房/彩礼已存）",
+        txBtnAdd: "+ 添加交易",
+        txHistoryTitle: "历史交易明细",
+        txHistorySub: "按最新日期排序展示所有记录",
+        txFilterAllFunds: "全部基金",
+        txFilterAllTypes: "全部类型",
+        txSearchPlaceholder: "搜索备注或分类...",
+        txEmpty: "暂无符合筛选条件的交易记录。",
+        txSyncedBadge: "已同步余额",
+        toastTxAdded: "已添加交易记录到本地草稿。",
+        toastTxDeleted: "已删除该笔交易记录。",
+        footerQuote: "以透明、坚持与真心，共同规划我们的未来。"
+      },
+      pt: {
+        brandTitle: "Nosso Plano de Futuro",
+        heroSubtitle: "Passo a passo, mês após mês — construindo nosso futuro com clareza e consistência.",
+        navRoadmap: "Painel",
+        navTransactions: "Transações",
+        navUpdate: "Atualizar",
+        draftBannerText: "Visualizando rascunho local — baixe data.json e envie ao GitHub para publicar.",
+        btnDownloadJson: "Baixar data.json",
+        btnCopyJson: "Copiar JSON",
+        btnCopied: "Copiado!",
+        btnImportJson: "Importar data.json",
+        btnResetDraft: "Restaurar Publicado",
+        lastUpdated: "Última atualização",
+        overallTitle: "Progresso Total Combinado",
+        overallSub: "(Dote + Fundo da Casa)",
+        of: "de",
+        dowryTitle: "Fundo do Dote",
+        dowryTimeline: "1 Jan 2026 – Nov 2026 (11 meses)",
+        badgeCompleted: "✓ Concluído",
+        trackRecordTitle: "Histórico · Promessa Cumprida",
+        trackStart: "Início",
+        trackEnd: "100% Concluído",
+        homeTitle: "Fundo da Casa",
+        homeTargetSub: "Meta: Fim de Dez 2028",
+        badgeInProgress: "Em Andamento",
+        monthsRemaining: "Restam",
+        monthsUnit: "meses",
+        chartTitle: "Projeção do Fundo da Casa (2026 – 2028)",
+        chartSub: "Roteiro de 25 meses · passe o mouse ou toque para detalhes",
+        scConservative: "Conservador",
+        scBase: "Base",
+        scOptimistic: "Otimista",
+        perMo: "/mês",
+        projDec2028: "Projeção Dez 2028",
+        estCompletion: "Previsão de Conclusão",
+        msHouse: "Fev 2027 · Venda da Casa (+฿1M)",
+        msMidway: "Dez 2027 · Marco Intermediário",
+        msGoal: "Dez 2028 · Meta ฿3.000.000",
+        engineTitle: "Fontes de Renda",
+        engineSub: "Três pilares claros e realistas para 2027 – 2028",
+        pillar1Tag: "Automático",
+        pillar1Title: "DCA Mensal",
+        pillar1Desc: "Disciplina mensal contínua por 24 meses",
+        pillar2Title: "Venda da Casa para Irmã",
+        pillar2Desc: "Valor único programado",
+        pillar3Tag: "Projetos Extras",
+        pillar3Title: "Renda Freelance",
+        pillar3Desc: "Ganhos mensais consistentes",
+        statusPending: "Pendente · Prev. Fev 2027",
+        statusReceived: "✓ Recebido",
+        total24m: "Total em 24 meses",
+        lumpSum: "Pagamento único",
+        transTitle: "Transparência e Reserva dos Fundos",
+        transSub: "Visão clara de onde cada fundo está guardado — líquido, seguro e pronto",
+        logTitle: "Registro Mensal (Check-in)",
+        logSub: "Atualizações mensais consistentes mostrando cada passo",
+        updateTitle: "Atualizar Progresso",
+        updateSub: "Edite valores, registre o check-in mensal e exporte data.json para o GitHub",
+        publishTitle: "Publicar no GitHub (data.json)",
+        publishSub: "Baixe o data.json e salve ao lado do index.html no repositório para publicar.",
+        coreNumbersTitle: "Números Principais e Configurações",
+        coreNumbersSub: "Alterações são salvas automaticamente no rascunho local",
+        lblDowrySaved: "Dote Guardado (THB)",
+        lblDowryTarget: "Meta do Dote (THB)",
+        lblHomeSaved: "Fundo da Casa Guardado (THB)",
+        lblHomeTarget: "Meta da Casa (THB)",
+        lblMonthlyDca: "Plano DCA Mensal (THB)",
+        lblHouseAmt: "Valor da Venda da Casa (THB)",
+        lblExchangeRate: "Taxa de Câmbio (THB por 1 RMB)",
+        lblLastUpdated: "Rótulo Última Atualização",
+        lblHouseReceived: "Venda da Casa Recebida",
+        lblHouseReceivedDesc: "Ative quando o valor entrar (atualiza status e projeção).",
+        btnSaveNumbers: "Salvar Números",
+        addCheckinTitle: "Novo Check-in Mensal",
+        lblMonth: "Mês",
+        lblDcaAmt: "DCA (THB)",
+        lblFreelanceAmt: "Freelance (THB)",
+        lblNote: "Nota Curta (opcional)",
+        lblAutoAdd: "Somar DCA + Freelance ao Fundo da Casa",
+        btnAddCheckin: "Adicionar Check-in",
+        manageCheckinsTitle: "Registros Existentes",
+        manageTagsTitle: "Gerenciar Tags de Transparência",
+        lblTagTitle: "Nome do Fundo",
+        lblTagStatus: "Status / Onde está guardado",
+        btnAddTag: "Adicionar Tag",
+        btnDelete: "Excluir",
+        ttProjected: "Projetado",
+        ttTargetLine: "Meta ฿3M",
+        ttHouseMilestone: "Venda da Casa (+฿1M)",
+        ttGoalReached: "Meta Alcançada!",
+        toastSaved: "Salvo no rascunho local.",
+        toastDownloaded: "data.json baixado!",
+        toastImported: "data.json importado com sucesso.",
+        toastInvalidJson: "Formato de arquivo JSON inválido.",
+        toastReset: "Restaurado para os dados publicados.",
+        toastDeleted: "Item removido.",
+        txPageTitle: "Registro de Transações",
+        txPageSub: "Registre cada depósito ou retirada com histórico completo e sincronização automática",
+        txSummaryInflow: "Total Depositado",
+        txSummaryOutflow: "Total Retirado",
+        txSummaryNet: "Saldo Registrado",
+        txCountUnit: "transações",
+        txAddTitle: "Adicionar Transação",
+        txAddSub: "Registre um novo depósito ou retirada no Fundo do Dote ou da Casa",
+        txLblDate: "Data",
+        txLblFund: "Fundo",
+        txLblType: "Tipo",
+        txTypeDeposit: "Depósito (+)",
+        txTypeWithdrawal: "Retirada (-)",
+        txLblCategory: "Categoria",
+        txCatDca: "DCA Mensal",
+        txCatFreelance: "Freelance",
+        txCatHouseSale: "Venda da Casa",
+        txCatBonus: "Bônus / Presente",
+        txCatOther: "Outro",
+        txLblAmount: "Valor (THB)",
+        txLblNote: "Nota (opcional)",
+        txLblAutoUpdate: "Atualizar automaticamente o saldo do fundo selecionado",
+        txBtnAdd: "+ Adicionar Transação",
+        txHistoryTitle: "Histórico de Transações",
+        txHistorySub: "Todos os registros ordenados pela data mais recente",
+        txFilterAllFunds: "Todos os Fundos",
+        txFilterAllTypes: "Todos os Tipos",
+        txSearchPlaceholder: "Buscar nota ou categoria...",
+        txEmpty: "Nenhuma transação encontrada para este filtro.",
+        txSyncedBadge: "Sincronizado",
+        toastTxAdded: "Transação salva no rascunho local.",
+        toastTxDeleted: "Transação removida.",
+        footerQuote: "Construído com transparência, consistência e carinho pelo nosso futuro."
+      }
+    };
+
+    // ========================================================================
+    // 3. FORMATTING HELPERS
+    // ========================================================================
+    function fmtTHB(n) {
+      return "฿" + Math.round(Number(n) || 0).toLocaleString("en-US");
+    }
+
+    function fmtRMB(thb) {
+      const rate = appData.exchangeRate > 0 ? appData.exchangeRate : 5.0;
+      return "≈ ¥" + Math.round((Number(thb) || 0) / rate).toLocaleString("en-US") + " RMB";
+    }
+
+    function fmtRMBShort(thb) {
+      const rate = appData.exchangeRate > 0 ? appData.exchangeRate : 5.0;
+      return "≈ ¥" + Math.round((Number(thb) || 0) / rate).toLocaleString("en-US");
+    }
+
+    function fmtMonth(mKey) {
+      if (!mKey || !mKey.includes("-")) return mKey || "";
+      const [y, m] = mKey.split("-");
+      const idx = parseInt(m, 10) - 1;
+      const en = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const pt = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+      if (currentLang === "zh") return `${y}年${idx + 1}月`;
+      if (currentLang === "pt") return `${pt[idx] || m} ${y}`;
+      return `${en[idx] || m} ${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // ========================================================================
+    // 4. DATA LOADING (./data.json -> localStorage draft -> DEFAULT_DATA)
+    // ========================================================================
+    async function loadInitialData() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && typeof json === "object") {
+            publishedData = { ...DEFAULT_DATA, ...json };
+          }
+        }
+      } catch (err) {
+        // File not found or opened via file:// — fall back smoothly to DEFAULT_DATA
+      }
+
+      try {
+        const draftStr = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (draftStr) {
+          const draft = JSON.parse(draftStr);
+          if (draft && typeof draft === "object") {
+            appData = { ...DEFAULT_DATA, ...draft };
+            hasLocalDraft = true;
+          } else {
+            appData = JSON.parse(JSON.stringify(publishedData));
+          }
+        } else {
+          appData = JSON.parse(JSON.stringify(publishedData));
+        }
+      } catch (e) {
+        appData = JSON.parse(JSON.stringify(publishedData));
+      }
+
+      renderAll();
+    }
+
+    function persistDraft() {
+      hasLocalDraft = true;
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+      renderAll();
+    }
+
+    function resetToPublished() {
+      try {
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch (e) {}
+      hasLocalDraft = false;
+      appData = JSON.parse(JSON.stringify(publishedData));
+      renderAll();
+      showToast(I18N[currentLang].toastReset);
+    }
+
+    // ========================================================================
+    // 5. PROJECTION ENGINE & PURE INTERACTIVE SVG CHART
+    // ========================================================================
+    function computeProjection() {
+      const freelance =
+        currentScenario === "conservative" ? 20000 :
+        currentScenario === "optimistic" ? 30000 : 25000;
+
+      const dca = Number(appData.monthlyDca) || 50000;
+      const houseAmt = Number(appData.houseSaleAmount) || 1000000;
+      const target = Number(appData.homeTarget) || 3000000;
+
+      let running = Number(appData.homeSaved) || 0;
+      let completionMonth = null;
+      let dec2027Val = 0;
+
+      const points = ROADMAP_MONTHS.map((mKey, idx) => {
+        let milestoneNote = "";
+        if (idx > 0) {
+          running += dca + freelance;
+          if (mKey === "2027-02" && !appData.houseSaleReceived) {
+            running += houseAmt;
+            milestoneNote = I18N[currentLang].ttHouseMilestone;
+          }
+        }
+        if (mKey === "2027-12") dec2027Val = running;
+        if (!completionMonth && running >= target) {
+          completionMonth = mKey;
+          if (!milestoneNote) milestoneNote = I18N[currentLang].ttGoalReached;
+        }
+        return {
+          idx,
+          monthKey: mKey,
+          label: fmtMonth(mKey),
+          value: running,
+          isHouseSale: mKey === "2027-02",
+          milestoneNote
+        };
+      });
+
+      return {
+        points,
+        dec2027Val,
+        end2028Val: points[points.length - 1].value,
+        completionMonth: completionMonth ? fmtMonth(completionMonth) : "2028-12+"
+      };
+    }
+
+    function renderSvgChart(proj) {
+      const svg = document.getElementById("projection-svg");
+      const wrap = document.getElementById("svg-chart-wrap");
+      const tooltip = document.getElementById("chart-tooltip");
+      const t = I18N[currentLang];
+
+      const W = 760;
+      const H = 300;
+      const padL = 62;
+      const padR = 24;
+      const padT = 24;
+      const padB = 38;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const target = Number(appData.homeTarget) || 3000000;
+      const maxPoint = Math.max(...proj.points.map((p) => p.value));
+      const maxVal = Math.max(target * 1.12, maxPoint * 1.08, 3400000);
+
+      const xPos = (i) => padL + (i / (proj.points.length - 1)) * plotW;
+      const yPos = (v) => padT + plotH - (Math.max(0, v) / maxVal) * plotH;
+
+      // Grid lines (0, 1M, 2M, 3M, ...)
+      const maxTickM = Math.max(3, Math.floor(maxVal / 1000000));
+      const yTicks = [];
+      for (let m = 0; m <= maxTickM; m++) {
+        yTicks.push(m * 1000000);
+      }
+      let gridHtml = "";
+      yTicks.forEach((val) => {
+        const y = yPos(val);
+        const label = val === 0 ? "฿0" : `฿${val / 1000000}M`;
+        gridHtml += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EFE9E0" stroke-width="1" />
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="#6E6A63" font-size="11">${label}</text>
+        `;
+      });
+
+      // X-axis labels every 4 months
+      let xLabelsHtml = "";
+      [0, 4, 8, 12, 16, 20, 24].forEach((i) => {
+        const p = proj.points[i];
+        if (!p) return;
+        xLabelsHtml += `
+          <text x="${xPos(i)}" y="${H - 12}" text-anchor="middle" fill="#6E6A63" font-size="11">${escapeHtml(p.label)}</text>
+        `;
+      });
+
+      // Area & Line path
+      const lineCoords = proj.points.map((p, i) => `${xPos(i).toFixed(1)},${yPos(p.value).toFixed(1)}`);
+      const linePath = "M " + lineCoords.join(" L ");
+      const areaPath = `${linePath} L ${xPos(proj.points.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)} L ${padL},${(padT + plotH).toFixed(1)} Z`;
+
+      // Target dashed line
+      const targetY = yPos(target);
+
+      // Feb 2027 Milestone Pin
+      const febPt = proj.points[2];
+      const febX = xPos(2);
+      const febY = yPos(febPt.value);
+      const houseM = ((Number(appData.houseSaleAmount) || 1000000) / 1000000).toFixed(1).replace(/\.0$/, "");
+      const febPinHtml = !appData.houseSaleReceived ? `
+        <g>
+          <line x1="${febX}" y1="${febY - 8}" x2="${febX}" y2="${febY - 26}" stroke="#C69C6D" stroke-width="1.5" />
+          <rect x="${febX - 48}" y="${febY - 46}" width="96" height="20" rx="10" fill="#F7EFE5" stroke="#C69C6D" stroke-width="1" />
+          <text x="${febX}" y="${febY - 33}" text-anchor="middle" fill="#8C6538" font-size="10" font-weight="700">+฿${houseM}M Feb '27</text>
+        </g>
+      ` : "";
+
+      // Interactive points
+      let dotsHtml = "";
+      proj.points.forEach((p, i) => {
+        const cx = xPos(i);
+        const cy = yPos(p.value);
+        const isKey = i === 0 || i === 2 || i === 12 || i === 24;
+        const fill = p.isHouseSale ? "#C69C6D" : "#4A6B5D";
+        const r = isKey ? 5 : 3;
+        dotsHtml += `
+          <g class="chart-pt" data-idx="${i}" style="cursor: pointer;">
+            <circle cx="${cx}" cy="${cy}" r="14" fill="transparent" />
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="2" />
+          </g>
+        `;
+      });
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="sageAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4A6B5D" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#4A6B5D" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        ${xLabelsHtml}
+        <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#C69C6D" stroke-width="1.6" stroke-dasharray="6 5" />
+        <text x="${W - padR - 4}" y="${targetY - 6}" text-anchor="end" fill="#A67E50" font-size="11" font-weight="700">${escapeHtml(t.ttTargetLine)}</text>
+        <path d="${areaPath}" fill="url(#sageAreaGrad)" />
+        <path d="${linePath}" fill="none" stroke="#4A6B5D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        ${febPinHtml}
+        ${dotsHtml}
+      `;
+
+      // Bind hover / tap tooltip
+      const showPointTooltip = (idx) => {
+        const p = proj.points[idx];
+        if (!p) return;
+        const rect = wrap.getBoundingClientRect();
+        const xPct = xPos(idx) / W;
+        const yPct = yPos(p.value) / H;
+        let leftPx = xPct * rect.width;
+        leftPx = Math.max(90, Math.min(rect.width - 90, leftPx));
+        const topPx = Math.max(10, yPct * rect.height - 12);
+
+        tooltip.innerHTML = `
+          <div style="font-weight: 700; margin-bottom: 4px;">${escapeHtml(p.label)}</div>
+          <div style="font-size: 0.9rem; font-weight: 700; color: #A6D4BD;">${fmtTHB(p.value)}</div>
+          <div style="font-size: 0.74rem; opacity: 0.85;">${fmtRMB(p.value)}</div>
+          ${p.milestoneNote ? `<div style="margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.15); color: #E8C9A1; font-weight: 600;">★ ${escapeHtml(p.milestoneNote)}</div>` : ""}
+        `;
+        tooltip.style.left = leftPx + "px";
+        tooltip.style.top = topPx + "px";
+        tooltip.classList.add("visible");
+      };
+
+      svg.querySelectorAll(".chart-pt").forEach((el) => {
+        const idx = parseInt(el.getAttribute("data-idx"), 10);
+        el.addEventListener("mouseenter", () => showPointTooltip(idx));
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showPointTooltip(idx);
+        });
+        el.addEventListener("touchstart", (e) => {
+          e.stopPropagation();
+          showPointTooltip(idx);
+        }, { passive: true });
+      });
+
+      wrap.onmouseleave = () => tooltip.classList.remove("visible");
+    }
+
+    // ========================================================================
+    // 6. MAIN RENDER FUNCTION
+    // ========================================================================
+    function renderAll() {
+      const t = I18N[currentLang];
+
+      // Translate static text nodes
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      // Draft banner
+      document.getElementById("draft-banner").classList.toggle("visible", hasLocalDraft);
+
+      // Core figures
+      const dowrySaved = Number(appData.dowrySaved) || 0;
+      const dowryTarget = Number(appData.dowryTarget) || 1000000;
+      const homeSaved = Number(appData.homeSaved) || 0;
+      const homeTarget = Number(appData.homeTarget) || 3000000;
+      const combinedSaved = dowrySaved + homeSaved;
+      const combinedTarget = dowryTarget + homeTarget;
+
+      const combinedPct = combinedTarget > 0 ? Math.min(100, (combinedSaved / combinedTarget) * 100) : 0;
+      const dowryPct = dowryTarget > 0 ? Math.min(100, (dowrySaved / dowryTarget) * 100) : 0;
+      const homePct = homeTarget > 0 ? Math.min(100, (homeSaved / homeTarget) * 100) : 0;
+
+      // Hero & Overall
+      document.getElementById("ui-last-updated").textContent = appData.lastUpdated || "Dec 2026";
+      document.getElementById("ui-rate-pill").textContent = Number(appData.exchangeRate || 5).toFixed(1);
+      document.getElementById("ui-combined-saved-thb").textContent = fmtTHB(combinedSaved);
+      document.getElementById("ui-combined-target-thb").textContent = fmtTHB(combinedTarget);
+      document.getElementById("ui-combined-saved-rmb").textContent = fmtRMB(combinedSaved);
+      document.getElementById("ui-combined-target-rmb").textContent = fmtRMB(combinedTarget);
+      document.getElementById("ui-combined-pct").textContent = combinedPct.toFixed(1) + "%";
+      document.getElementById("ui-combined-bar").style.width = combinedPct + "%";
+
+      // Dowry Card
+      document.getElementById("ui-dowry-saved-thb").textContent = fmtTHB(dowrySaved);
+      document.getElementById("ui-dowry-saved-rmb").textContent = fmtRMB(dowrySaved);
+      document.getElementById("ui-dowry-pct").textContent = dowryPct.toFixed(0) + "%";
+      document.getElementById("ui-dowry-bar").style.width = dowryPct + "%";
+
+      // Home Card
+      document.getElementById("ui-home-saved-thb").textContent = fmtTHB(homeSaved);
+      document.getElementById("ui-home-saved-rmb").textContent = fmtRMB(homeSaved);
+      document.getElementById("ui-home-target-thb").textContent = fmtTHB(homeTarget);
+      document.getElementById("ui-home-target-rmb").textContent = fmtRMB(homeTarget);
+      document.getElementById("ui-home-pct").textContent = homePct.toFixed(1) + "%";
+      document.getElementById("ui-home-bar").style.width = homePct + "%";
+
+      // Remaining months to Dec 2028
+      const now = new Date();
+      const targetDate = new Date(2028, 11, 31);
+      const monthsDiff = Math.max(0, (targetDate.getFullYear() - now.getFullYear()) * 12 + (targetDate.getMonth() - now.getMonth()));
+      document.getElementById("ui-months-remaining").textContent = monthsDiff;
+
+      // Projection & SVG Chart
+      const proj = computeProjection();
+      document.getElementById("ui-proj-end-thb").textContent = fmtTHB(proj.end2028Val);
+      document.getElementById("ui-proj-end-rmb").textContent = `(${fmtRMBShort(proj.end2028Val)})`;
+      document.getElementById("ui-est-completion").textContent = proj.completionMonth;
+      document.getElementById("ui-ms-house-rmb").textContent = "+" + fmtRMB(appData.houseSaleAmount);
+      document.getElementById("ui-ms-midway").textContent = `${fmtTHB(proj.dec2027Val)} (${fmtRMBShort(proj.dec2027Val)})`;
+      document.getElementById("ui-ms-goal-rmb").textContent = fmtRMB(homeTarget);
+      renderSvgChart(proj);
+
+      // Income Engine
+      const dca = Number(appData.monthlyDca) || 50000;
+      const houseAmt = Number(appData.houseSaleAmount) || 1000000;
+      document.getElementById("ui-pillar-dca-thb").innerHTML = `${fmtTHB(dca)}<span style="font-size: 0.76rem; font-weight: 400; color: var(--text-muted);">${t.perMo}</span>`;
+      document.getElementById("ui-pillar-dca-rmb").textContent = fmtRMB(dca) + t.perMo;
+      document.getElementById("ui-pillar-dca-24m").textContent = fmtTHB(dca * 24);
+      document.getElementById("ui-pillar-house-thb").textContent = "+" + fmtTHB(houseAmt);
+      document.getElementById("ui-pillar-house-rmb").textContent = "+" + fmtRMB(houseAmt);
+      document.getElementById("ui-pillar-fl-rmb").textContent = `${fmtRMBShort(20000)} – ${fmtRMBShort(30000)} RMB${t.perMo}`;
+
+      const houseBadge = document.getElementById("ui-house-status-badge");
+      if (appData.houseSaleReceived) {
+        houseBadge.className = "badge badge-sage";
+        houseBadge.textContent = t.statusReceived;
+      } else {
+        houseBadge.className = "badge badge-gold";
+        houseBadge.textContent = t.statusPending;
+      }
+
+      // Transparency Tags (Roadmap + Editor)
+      const tags = appData.transparencyTags || [];
+      document.getElementById("ui-tags-grid").innerHTML = tags.map((tag) => `
+        <div class="tag-card">
+          <div style="font-size: 0.86rem; font-weight: 700; color: var(--text-main);">${escapeHtml(tag.title)}</div>
+          <div style="font-size: 0.78rem; color: var(--sage); font-weight: 600;">● ${escapeHtml(tag.status)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("ui-manage-tags").innerHTML = tags.map((tag) => `
+        <div class="manage-row">
+          <div>
+            <strong style="font-size: 0.86rem;">${escapeHtml(tag.title)}</strong>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(tag.status)}</div>
+          </div>
+          <button type="button" class="btn btn-danger" onclick="deleteTag('${escapeHtml(tag.id)}')">${t.btnDelete}</button>
+        </div>
+      `).join("");
+
+      // Monthly Check-in Log (Timeline + Editor)
+      const sortedCheckins = [...(appData.checkins || [])].sort((a, b) => (b.month || "").localeCompare(a.month || ""));
+      document.getElementById("ui-timeline").innerHTML = sortedCheckins.map((c) => {
+        const added = (Number(c.dca) || 0) + (Number(c.freelance) || 0);
+        const isGold = c.month === "2026-12";
+        return `
+          <div class="timeline-item">
+            <span class="timeline-dot ${isGold ? "gold" : ""}"></span>
+            <div class="timeline-top">
+              <strong style="font-size: 0.9rem;">${escapeHtml(fmtMonth(c.month))}</strong>
+              <div class="tabular" style="font-size: 0.82rem;">
+                ${c.highlight ? `<strong style="color: var(--sage);">${escapeHtml(c.highlight)}</strong>` :
+                  `<strong style="color: var(--sage);">+${fmtTHB(added)}</strong> <span style="color: var(--text-muted);">(${fmtRMBShort(added)})</span>`}
+              </div>
+            </div>
+            ${(Number(c.dca) > 0 || Number(c.freelance) > 0) ? `
+              <div class="chip-row tabular">
+                ${Number(c.dca) > 0 ? `<span class="chip">DCA: <strong>${fmtTHB(c.dca)}</strong></span>` : ""}
+                ${Number(c.freelance) > 0 ? `<span class="chip">Freelance: <strong>${fmtTHB(c.freelance)}</strong></span>` : ""}
+              </div>
+            ` : ""}
+            ${c.note ? `<p class="timeline-note">“${escapeHtml(c.note)}”</p>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("ui-manage-checkins").innerHTML = sortedCheckins.map((c) => `
+        <div class="manage-row">
+          <div style="min-width: 0;">
+            <strong style="font-size: 0.86rem;">${escapeHtml(fmtMonth(c.month))}</strong>
+            <div class="tabular" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+              DCA ${fmtTHB(c.dca)} · Freelance ${fmtTHB(c.freelance)}
+            </div>
+            ${c.note ? `<div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; word-break: break-word;">${escapeHtml(c.note)}</div>` : ""}
+          </div>
+          <button type="button" class="btn btn-danger" onclick="deleteCheckin('${escapeHtml(c.id)}')">${t.btnDelete}</button>
+        </div>
+      `).join("");
+
+      // Sync Update Form Inputs
+      document.getElementById("f-dowry-saved").value = dowrySaved;
+      document.getElementById("f-dowry-target").value = dowryTarget;
+      document.getElementById("f-home-saved").value = homeSaved;
+      document.getElementById("f-home-target").value = homeTarget;
+      document.getElementById("f-dca").value = dca;
+      document.getElementById("f-house-amt").value = houseAmt;
+      document.getElementById("f-rate").value = appData.exchangeRate || 5.0;
+      document.getElementById("f-last-updated").value = appData.lastUpdated || "Dec 2026";
+      document.getElementById("f-house-received").checked = Boolean(appData.houseSaleReceived);
+
+      // Transaction Log View
+      const searchEl = document.getElementById("tx-filter-search");
+      if (searchEl) searchEl.placeholder = t.txSearchPlaceholder;
+      renderTransactions();
+    }
+
+    function getCategoryLabel(cat) {
+      const t = I18N[currentLang];
+      const map = {
+        dca: t.txCatDca,
+        freelance: t.txCatFreelance,
+        house_sale: t.txCatHouseSale,
+        bonus: t.txCatBonus,
+        other: t.txCatOther
+      };
+      return map[cat] || cat || t.txCatOther;
+    }
+
+    function renderTransactions() {
+      const t = I18N[currentLang];
+      const allTx = Array.isArray(appData.transactions) ? appData.transactions : [];
+
+      let totalIn = 0;
+      let totalOut = 0;
+      allTx.forEach((tx) => {
+        const amt = Number(tx.amount) || 0;
+        if (tx.type === "withdrawal") totalOut += amt;
+        else totalIn += amt;
+      });
+      const net = totalIn - totalOut;
+
+      document.getElementById("ui-tx-total-in").textContent = "+" + fmtTHB(totalIn);
+      document.getElementById("ui-tx-total-in-rmb").textContent = fmtRMB(totalIn);
+      document.getElementById("ui-tx-total-out").textContent = totalOut > 0 ? "-" + fmtTHB(totalOut) : fmtTHB(0);
+      document.getElementById("ui-tx-total-out-rmb").textContent = fmtRMB(totalOut);
+      document.getElementById("ui-tx-net").textContent = (net < 0 ? "-" : "") + fmtTHB(Math.abs(net));
+      document.getElementById("ui-tx-count").textContent = allTx.length;
+
+      const filterFund = document.getElementById("tx-filter-fund").value;
+      const filterType = document.getElementById("tx-filter-type").value;
+      const query = (document.getElementById("tx-filter-search").value || "").trim().toLowerCase();
+
+      const filtered = [...allTx]
+        .filter((tx) => {
+          if (filterFund !== "all" && tx.fund !== filterFund) return false;
+          if (filterType !== "all" && tx.type !== filterType) return false;
+          if (query) {
+            const hay = `${tx.note || ""} ${tx.date || ""} ${getCategoryLabel(tx.category)} ${tx.category || ""}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const dateCmp = (b.date || "").localeCompare(a.date || "");
+          if (dateCmp !== 0) return dateCmp;
+          return (b.createdAt || "").localeCompare(a.createdAt || "");
+        });
+
+      const listEl = document.getElementById("ui-tx-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="tx-empty">${escapeHtml(t.txEmpty)}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((tx) => {
+        const isWithdrawal = tx.type === "withdrawal";
+        const fundLabel = tx.fund === "dowry" ? t.dowryTitle : t.homeTitle;
+        const fundBadgeClass = tx.fund === "dowry" ? "badge-sage" : "badge-gold";
+        const sign = isWithdrawal ? "-" : "+";
+        const amtClass = isWithdrawal ? "withdrawal" : "deposit";
+        const syncedHtml = tx.appliedToBalance
+          ? `<span class="chip" style="color: var(--sage); border-color: rgba(74, 107, 93, 0.25);">${escapeHtml(t.txSyncedBadge)}</span>`
+          : "";
+
+        return `
+          <div class="tx-item">
+            <div class="tx-meta">
+              <div class="tx-badges">
+                <strong class="tabular" style="font-size: 0.84rem;">${escapeHtml(tx.date || "")}</strong>
+                <span class="badge ${fundBadgeClass}" style="padding: 3px 9px; font-size: 0.7rem;">${escapeHtml(fundLabel)}</span>
+                <span class="chip">${escapeHtml(getCategoryLabel(tx.category))}</span>
+                ${syncedHtml}
+              </div>
+              ${tx.note ? `<div style="font-size: 0.82rem; color: var(--text-muted); word-break: break-word;">${escapeHtml(tx.note)}</div>` : ""}
+            </div>
+            <div class="tx-right">
+              <div class="tabular">
+                <div class="tx-amount ${amtClass}">${sign}${fmtTHB(tx.amount)}</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-align: right;">${fmtRMBShort(tx.amount)}</div>
+              </div>
+              <button type="button" class="btn btn-danger" onclick="deleteTransaction('${escapeHtml(tx.id)}')">${escapeHtml(t.btnDelete)}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addTransaction(e) {
+      e.preventDefault();
+      const date = document.getElementById("tx-date").value || new Date().toISOString().slice(0, 10);
+      const fund = document.getElementById("tx-fund").value;
+      const type = document.getElementById("tx-type").value;
+      const category = document.getElementById("tx-category").value;
+      const amount = Number(document.getElementById("tx-amount").value) || 0;
+      const note = document.getElementById("tx-note").value.trim();
+      const autoUpdate = document.getElementById("tx-autoupdate").checked;
+
+      if (amount <= 0) return;
+
+      const entry = {
+        id: "tx-" + date + "-" + Date.now(),
+        date,
+        fund,
+        type,
+        category,
+        amount,
+        note,
+        appliedToBalance: autoUpdate,
+        createdAt: new Date().toISOString()
+      };
+
+      appData.transactions = [entry, ...(appData.transactions || [])];
+
+      if (autoUpdate) {
+        const delta = type === "withdrawal" ? -amount : amount;
+        if (fund === "dowry") {
+          appData.dowrySaved = Math.max(0, (Number(appData.dowrySaved) || 0) + delta);
+        } else {
+          appData.homeSaved = Math.max(0, (Number(appData.homeSaved) || 0) + delta);
+        }
+        if (category === "house_sale" && type === "deposit") {
+          appData.houseSaleReceived = true;
+        }
+      }
+
+      if (date.length >= 7) {
+        appData.lastUpdated = fmtMonth(date.slice(0, 7));
+      }
+
+      document.getElementById("tx-amount").value = "";
+      document.getElementById("tx-note").value = "";
+      persistDraft();
+      showToast(I18N[currentLang].toastTxAdded);
+    }
+
+    function deleteTransaction(id) {
+      const targetTx = (appData.transactions || []).find((tx) => tx.id === id);
+      if (targetTx && targetTx.appliedToBalance) {
+        const reverseDelta = targetTx.type === "withdrawal" ? (Number(targetTx.amount) || 0) : -(Number(targetTx.amount) || 0);
+        if (targetTx.fund === "dowry") {
+          appData.dowrySaved = Math.max(0, (Number(appData.dowrySaved) || 0) + reverseDelta);
+        } else {
+          appData.homeSaved = Math.max(0, (Number(appData.homeSaved) || 0) + reverseDelta);
+        }
+      }
+      appData.transactions = (appData.transactions || []).filter((tx) => tx.id !== id);
+      persistDraft();
+      showToast(I18N[currentLang].toastTxDeleted);
+    }
+
+    // ========================================================================
+    // 7. USER INTERACTIONS & GITHUB JSON WORKFLOW
+    // ========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("view-roadmap").classList.toggle("hidden", tab !== "roadmap");
+      document.getElementById("view-transactions").classList.toggle("hidden", tab !== "transactions");
+      document.getElementById("view-update").classList.toggle("hidden", tab !== "update");
+      document.getElementById("tab-roadmap").classList.toggle("active", tab === "roadmap");
+      document.getElementById("tab-transactions").classList.toggle("active", tab === "transactions");
+      document.getElementById("tab-update").classList.toggle("active", tab === "update");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+      renderAll();
+    }
+
+    function setScenario(sc) {
+      currentScenario = sc;
+      ["conservative", "base", "optimistic"].forEach((id) => {
+        document.getElementById("sc-" + id).classList.toggle("active", id === sc);
+      });
+      renderAll();
+    }
+
+    function saveCoreNumbers(e) {
+      e.preventDefault();
+      appData.dowrySaved = Number(document.getElementById("f-dowry-saved").value) || 0;
+      appData.dowryTarget = Number(document.getElementById("f-dowry-target").value) || 1000000;
+      appData.homeSaved = Number(document.getElementById("f-home-saved").value) || 0;
+      appData.homeTarget = Number(document.getElementById("f-home-target").value) || 3000000;
+      appData.monthlyDca = Number(document.getElementById("f-dca").value) || 50000;
+      appData.houseSaleAmount = Number(document.getElementById("f-house-amt").value) || 1000000;
+      appData.exchangeRate = parseFloat(document.getElementById("f-rate").value) || 5.0;
+      appData.lastUpdated = document.getElementById("f-last-updated").value.trim() || "Dec 2026";
+      appData.houseSaleReceived = document.getElementById("f-house-received").checked;
+      persistDraft();
+      showToast(I18N[currentLang].toastSaved);
+    }
+
+    function addCheckin(e) {
+      e.preventDefault();
+      const month = document.getElementById("ci-month").value;
+      const dca = Number(document.getElementById("ci-dca").value) || 0;
+      const freelance = Number(document.getElementById("ci-freelance").value) || 0;
+      const note = document.getElementById("ci-note").value.trim();
+      const autoAdd = document.getElementById("ci-autoadd").checked;
+
+      const entry = {
+        id: "ci-" + month + "-" + Date.now(),
+        month,
+        dca,
+        freelance,
+        note: note || "Consistent monthly step forward."
+      };
+
+      appData.checkins = [entry, ...(appData.checkins || [])];
+      appData.lastUpdated = fmtMonth(month);
+      if (autoAdd) {
+        appData.homeSaved = (Number(appData.homeSaved) || 0) + dca + freelance;
+      }
+
+      // Also log corresponding entries in Transaction Log
+      const txDate = month ? `${month}-01` : new Date().toISOString().slice(0, 10);
+      const nowIso = new Date().toISOString();
+      const newTxs = [];
+      if (dca > 0) {
+        newTxs.push({
+          id: "tx-ci-dca-" + Date.now(),
+          date: txDate,
+          fund: "home",
+          type: "deposit",
+          category: "dca",
+          amount: dca,
+          note: note || `Monthly check-in (${fmtMonth(month)})`,
+          appliedToBalance: autoAdd,
+          createdAt: nowIso
+        });
+      }
+      if (freelance > 0) {
+        newTxs.push({
+          id: "tx-ci-fl-" + (Date.now() + 1),
+          date: txDate,
+          fund: "home",
+          type: "deposit",
+          category: "freelance",
+          amount: freelance,
+          note: note || `Monthly check-in (${fmtMonth(month)})`,
+          appliedToBalance: autoAdd,
+          createdAt: nowIso
+        });
+      }
+      if (newTxs.length > 0) {
+        appData.transactions = [...newTxs, ...(appData.transactions || [])];
+      }
+
+      document.getElementById("ci-note").value = "";
+      persistDraft();
+      showToast(I18N[currentLang].toastSaved);
+    }
+
+    function deleteCheckin(id) {
+      appData.checkins = (appData.checkins || []).filter((c) => c.id !== id);
+      persistDraft();
+      showToast(I18N[currentLang].toastDeleted);
+    }
+
+    function addTag(e) {
+      e.preventDefault();
+      const title = document.getElementById("tag-title").value.trim();
+      const status = document.getElementById("tag-status").value.trim();
+      if (!title || !status) return;
+      appData.transparencyTags = [
+        ...(appData.transparencyTags || []),
+        { id: "tag-" + Date.now(), title, status }
+      ];
+      document.getElementById("tag-title").value = "";
+      document.getElementById("tag-status").value = "";
+      persistDraft();
+      showToast(I18N[currentLang].toastSaved);
+    }
+
+    function deleteTag(id) {
+      appData.transparencyTags = (appData.transparencyTags || []).filter((t) => t.id !== id);
+      persistDraft();
+      showToast(I18N[currentLang].toastDeleted);
+    }
+
+    function downloadJson() {
+      const jsonStr = JSON.stringify(appData, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(I18N[currentLang].toastDownloaded);
+    }
+
+    function copyJson() {
+      const jsonStr = JSON.stringify(appData, null, 2);
+      const onCopied = () => {
+        const btn = document.getElementById("btn-copy-json");
+        btn.textContent = I18N[currentLang].btnCopied;
+        setTimeout(() => {
+          btn.textContent = I18N[currentLang].btnCopyJson;
+        }, 1800);
+        showToast(I18N[currentLang].btnCopied);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(onCopied).catch(() => {
+          fallbackCopyText(jsonStr, onCopied);
+        });
+      } else {
+        fallbackCopyText(jsonStr, onCopied);
+      }
+    }
+
+    function fallbackCopyText(text, onSuccess) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } catch (err) {
+        showToast("Copy failed — please use Download data.json.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function importJsonFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === "object") {
+            appData = { ...DEFAULT_DATA, ...parsed };
+            persistDraft();
+            showToast(I18N[currentLang].toastImported);
+          } else {
+            showToast(I18N[currentLang].toastInvalidJson);
+          }
+        } catch (err) {
+          showToast(I18N[currentLang].toastInvalidJson);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // Close chart tooltip when tapping outside on mobile
+    document.addEventListener("click", () => {
+      const tooltip = document.getElementById("chart-tooltip");
+      if (tooltip) tooltip.classList.remove("visible");
+    });
+
+    // Boot
+    window.addEventListener("load", () => {
+      const txDateEl = document.getElementById("tx-date");
+      if (txDateEl && !txDateEl.value) {
+        txDateEl.value = new Date().toISOString().slice(0, 10);
+      }
+      loadInitialData();
+    });
+  </script>
+</body>
+</html>
