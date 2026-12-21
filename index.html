@@ -1380,15 +1380,15 @@
           <div class="scenario-group" role="group" aria-label="Freelance Scenario">
             <button id="sc-conservative" class="scenario-btn" onclick="setScenario('conservative')">
               <span class="scenario-name" data-i18n="scConservative">Conservative</span>
-              <span class="scenario-rate tabular">฿20k<span data-i18n="perMo">/mo</span></span>
+              <span class="scenario-rate tabular"><span id="ui-sc-cons-rate">¥4k</span><span data-i18n="perMo">/mo</span></span>
             </button>
             <button id="sc-base" class="scenario-btn active" onclick="setScenario('base')">
               <span class="scenario-name" data-i18n="scBase">Base</span>
-              <span class="scenario-rate tabular">฿25k<span data-i18n="perMo">/mo</span></span>
+              <span class="scenario-rate tabular"><span id="ui-sc-base-rate">¥5k</span><span data-i18n="perMo">/mo</span></span>
             </button>
             <button id="sc-optimistic" class="scenario-btn" onclick="setScenario('optimistic')">
               <span class="scenario-name" data-i18n="scOptimistic">Optimistic</span>
-              <span class="scenario-rate tabular">฿30k<span data-i18n="perMo">/mo</span></span>
+              <span class="scenario-rate tabular"><span id="ui-sc-opt-rate">¥6k</span><span data-i18n="perMo">/mo</span></span>
             </button>
           </div>
         </div>
@@ -1487,13 +1487,13 @@
               <h3 style="font-size: 1rem; font-weight: 700;" data-i18n="pillar3Title">Freelancing Income</h3>
               <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;" data-i18n="pillar3Desc">Steady monthly freelance earnings</p>
               <div style="margin-top: 14px;">
-                <div style="font-size: 1.25rem; font-weight: 700;">฿20k – ฿30k<span style="font-size: 0.76rem; font-weight: 400; color: var(--text-muted);" data-i18n="perMo">/mo</span></div>
-                <div style="font-size: 0.76rem; color: var(--text-muted);" id="ui-pillar-fl-rmb">≈ ¥4,000 – ¥6,000 RMB/mo</div>
+                <div style="font-size: 1.25rem; font-weight: 700;" id="ui-pillar-fl-main">¥4k – ¥6k<span style="font-size: 0.76rem; font-weight: 400; color: var(--text-muted);" data-i18n="perMo">/mo</span></div>
+                <div style="font-size: 0.76rem; color: var(--text-muted);" id="ui-pillar-fl-rmb">≈ ฿20,000 – ฿30,000 THB/mo</div>
               </div>
             </div>
             <div style="padding-top: 10px; border-top: 1px solid var(--bg-subtle); display: flex; justify-content: space-between; font-size: 0.76rem;">
               <span style="color: var(--text-muted);" data-i18n="total24m">24-month total</span>
-              <strong>฿480k – ฿720k</strong>
+              <strong id="ui-pillar-fl-24m">¥96k – ¥144k</strong>
             </div>
           </div>
         </div>
@@ -1919,9 +1919,9 @@
         perMo: "/mo",
         projDec2028: "Projected Dec 2028",
         estCompletion: "Projected Completion",
-        msHouse: "Feb 2027 · House Sale (+฿1M)",
+        msHouse: "Feb 2027 · House Sale (+¥200k)",
         msMidway: "Dec 2027 · Midway Checkpoint",
-        msGoal: "Dec 2028 · ฿3,000,000 Goal",
+        msGoal: "Dec 2028 · ¥600,000 Goal",
         engineTitle: "Income Engine Breakdown",
         engineSub: "Three clear, realistic pillars funding 2027 – 2028",
         pillar1Tag: "Automated",
@@ -1971,8 +1971,8 @@
         btnAddTag: "Add Transparency Tag",
         btnDelete: "Delete",
         ttProjected: "Projected",
-        ttTargetLine: "฿3M Target",
-        ttHouseMilestone: "House Sale (+฿1M)",
+        ttTargetLine: "¥600k Target",
+        ttHouseMilestone: "House Sale (+¥200k)",
         ttGoalReached: "Goal Reached!",
         toastSaved: "Saved to local draft.",
         toastDownloaded: "data.json downloaded!",
@@ -2049,9 +2049,9 @@
         perMo: "/月",
         projDec2028: "2028年12月预计总额",
         estCompletion: "预计达成月份",
-        msHouse: "2027年2月 · 售房款 (+฿100万)",
+        msHouse: "2027年2月 · 售房款 (+¥20万)",
         msMidway: "2027年12月 · 中期里程碑",
-        msGoal: "2028年12月 · ฿300万目标",
+        msGoal: "2028年12月 · ¥60万目标",
         engineTitle: "资金来源构成",
         engineSub: "2027 – 2028年三大清晰、稳健的资金支柱",
         pillar1Tag: "自动定投",
@@ -2101,8 +2101,8 @@
         btnAddTag: "添加透明度标签",
         btnDelete: "删除",
         ttProjected: "预计累计",
-        ttTargetLine: "฿300万 目标",
-        ttHouseMilestone: "售房款 (+฿100万)",
+        ttTargetLine: "¥60万 目标",
+        ttHouseMilestone: "售房款 (+¥20万)",
         ttGoalReached: "达成目标！",
         toastSaved: "已保存到本地草稿。",
         toastDownloaded: "data.json 已下载！",
@@ -2179,9 +2179,9 @@
         perMo: "/mês",
         projDec2028: "Projeção Dez 2028",
         estCompletion: "Previsão de Conclusão",
-        msHouse: "Fev 2027 · Venda da Casa (+฿1M)",
+        msHouse: "Fev 2027 · Venda da Casa (+¥200k)",
         msMidway: "Dez 2027 · Marco Intermediário",
-        msGoal: "Dez 2028 · Meta ฿3.000.000",
+        msGoal: "Dez 2028 · Meta ¥600.000",
         engineTitle: "Fontes de Renda",
         engineSub: "Três pilares claros e realistas para 2027 – 2028",
         pillar1Tag: "Automático",
@@ -2231,8 +2231,8 @@
         btnAddTag: "Adicionar Tag",
         btnDelete: "Excluir",
         ttProjected: "Projetado",
-        ttTargetLine: "Meta ฿3M",
-        ttHouseMilestone: "Venda da Casa (+฿1M)",
+        ttTargetLine: "Meta ¥600k",
+        ttHouseMilestone: "Venda da Casa (+¥200k)",
         ttGoalReached: "Meta Alcançada!",
         toastSaved: "Salvo no rascunho local.",
         toastDownloaded: "data.json baixado!",
@@ -2277,20 +2277,42 @@
     };
 
     // ========================================================================
-    // 3. FORMATTING HELPERS
+    // 3. FORMATTING HELPERS (Main: RMB ¥, Sub: THB ฿)
     // ========================================================================
+    function toRMB(thb) {
+      const rate = appData.exchangeRate > 0 ? appData.exchangeRate : 5.0;
+      return (Number(thb) || 0) / rate;
+    }
+
     function fmtTHB(n) {
       return "฿" + Math.round(Number(n) || 0).toLocaleString("en-US");
     }
 
+    function fmtTHBSub(n) {
+      return "≈ ฿" + Math.round(Number(n) || 0).toLocaleString("en-US") + " THB";
+    }
+
+    function fmtTHBShort(n) {
+      return "≈ ฿" + Math.round(Number(n) || 0).toLocaleString("en-US");
+    }
+
+    function fmtRMBMain(thb) {
+      return "¥" + Math.round(toRMB(thb)).toLocaleString("en-US");
+    }
+
+    function fmtRMBCompact(thb) {
+      const rmb = Math.round(toRMB(thb));
+      if (rmb >= 1000000) return "¥" + (rmb / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (rmb >= 1000) return "¥" + Math.round(rmb / 1000) + "k";
+      return "¥" + rmb;
+    }
+
     function fmtRMB(thb) {
-      const rate = appData.exchangeRate > 0 ? appData.exchangeRate : 5.0;
-      return "≈ ¥" + Math.round((Number(thb) || 0) / rate).toLocaleString("en-US") + " RMB";
+      return "≈ ¥" + Math.round(toRMB(thb)).toLocaleString("en-US") + " RMB";
     }
 
     function fmtRMBShort(thb) {
-      const rate = appData.exchangeRate > 0 ? appData.exchangeRate : 5.0;
-      return "≈ ¥" + Math.round((Number(thb) || 0) / rate).toLocaleString("en-US");
+      return "≈ ¥" + Math.round(toRMB(thb)).toLocaleString("en-US");
     }
 
     function fmtMonth(mKey) {
@@ -2447,16 +2469,18 @@
       const xPos = (i) => padL + (i / (proj.points.length - 1)) * plotW;
       const yPos = (v) => padT + plotH - (Math.max(0, v) / maxVal) * plotH;
 
-      // Grid lines (0, 1M, 2M, 3M, ...)
-      const maxTickM = Math.max(3, Math.floor(maxVal / 1000000));
+      // Grid lines in RMB (0, 200k, 400k, 600k, ...)
+      const rate = appData.exchangeRate > 0 ? appData.exchangeRate : 5.0;
+      const stepThb = 200000 * rate; // 200k RMB steps
+      const maxSteps = Math.max(3, Math.floor(maxVal / stepThb));
       const yTicks = [];
-      for (let m = 0; m <= maxTickM; m++) {
-        yTicks.push(m * 1000000);
+      for (let m = 0; m <= maxSteps; m++) {
+        yTicks.push(m * stepThb);
       }
       let gridHtml = "";
       yTicks.forEach((val) => {
         const y = yPos(val);
-        const label = val === 0 ? "฿0" : `฿${val / 1000000}M`;
+        const label = val === 0 ? "¥0" : fmtRMBCompact(val);
         gridHtml += `
           <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EFE9E0" stroke-width="1" />
           <text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="#6E6A63" font-size="11">${label}</text>
@@ -2485,12 +2509,12 @@
       const febPt = proj.points[2];
       const febX = xPos(2);
       const febY = yPos(febPt.value);
-      const houseM = ((Number(appData.houseSaleAmount) || 1000000) / 1000000).toFixed(1).replace(/\.0$/, "");
+      const houseRmbLabel = fmtRMBCompact(Number(appData.houseSaleAmount) || 1000000);
       const febPinHtml = !appData.houseSaleReceived ? `
         <g>
           <line x1="${febX}" y1="${febY - 8}" x2="${febX}" y2="${febY - 26}" stroke="#C69C6D" stroke-width="1.5" />
-          <rect x="${febX - 48}" y="${febY - 46}" width="96" height="20" rx="10" fill="#F7EFE5" stroke="#C69C6D" stroke-width="1" />
-          <text x="${febX}" y="${febY - 33}" text-anchor="middle" fill="#8C6538" font-size="10" font-weight="700">+฿${houseM}M Feb '27</text>
+          <rect x="${febX - 52}" y="${febY - 46}" width="104" height="20" rx="10" fill="#F7EFE5" stroke="#C69C6D" stroke-width="1" />
+          <text x="${febX}" y="${febY - 33}" text-anchor="middle" fill="#8C6538" font-size="10" font-weight="700">+${houseRmbLabel} Feb '27</text>
         </g>
       ` : "";
 
@@ -2540,8 +2564,8 @@
 
         tooltip.innerHTML = `
           <div style="font-weight: 700; margin-bottom: 4px;">${escapeHtml(p.label)}</div>
-          <div style="font-size: 0.9rem; font-weight: 700; color: #A6D4BD;">${fmtTHB(p.value)}</div>
-          <div style="font-size: 0.74rem; opacity: 0.85;">${fmtRMB(p.value)}</div>
+          <div style="font-size: 0.9rem; font-weight: 700; color: #A6D4BD;">${fmtRMBMain(p.value)} RMB</div>
+          <div style="font-size: 0.74rem; opacity: 0.85;">${fmtTHBSub(p.value)}</div>
           ${p.milestoneNote ? `<div style="margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.15); color: #E8C9A1; font-weight: 600;">★ ${escapeHtml(p.milestoneNote)}</div>` : ""}
         `;
         tooltip.style.left = leftPx + "px";
@@ -2592,29 +2616,34 @@
       const dowryPct = dowryTarget > 0 ? Math.min(100, (dowrySaved / dowryTarget) * 100) : 0;
       const homePct = homeTarget > 0 ? Math.min(100, (homeSaved / homeTarget) * 100) : 0;
 
-      // Hero & Overall
+      // Hero & Overall (Main: RMB, Sub: THB)
       document.getElementById("ui-last-updated").textContent = appData.lastUpdated || "Dec 2026";
       document.getElementById("ui-rate-pill").textContent = Number(appData.exchangeRate || 5).toFixed(1);
-      document.getElementById("ui-combined-saved-thb").textContent = fmtTHB(combinedSaved);
-      document.getElementById("ui-combined-target-thb").textContent = fmtTHB(combinedTarget);
-      document.getElementById("ui-combined-saved-rmb").textContent = fmtRMB(combinedSaved);
-      document.getElementById("ui-combined-target-rmb").textContent = fmtRMB(combinedTarget);
+      document.getElementById("ui-combined-saved-thb").textContent = fmtRMBMain(combinedSaved);
+      document.getElementById("ui-combined-target-thb").textContent = fmtRMBMain(combinedTarget);
+      document.getElementById("ui-combined-saved-rmb").textContent = fmtTHBSub(combinedSaved);
+      document.getElementById("ui-combined-target-rmb").textContent = fmtTHBSub(combinedTarget);
       document.getElementById("ui-combined-pct").textContent = combinedPct.toFixed(1) + "%";
       document.getElementById("ui-combined-bar").style.width = combinedPct + "%";
 
-      // Dowry Card
-      document.getElementById("ui-dowry-saved-thb").textContent = fmtTHB(dowrySaved);
-      document.getElementById("ui-dowry-saved-rmb").textContent = fmtRMB(dowrySaved);
+      // Dowry Card (Main: RMB, Sub: THB)
+      document.getElementById("ui-dowry-saved-thb").textContent = fmtRMBMain(dowrySaved);
+      document.getElementById("ui-dowry-saved-rmb").textContent = fmtTHBSub(dowrySaved);
       document.getElementById("ui-dowry-pct").textContent = dowryPct.toFixed(0) + "%";
       document.getElementById("ui-dowry-bar").style.width = dowryPct + "%";
 
-      // Home Card
-      document.getElementById("ui-home-saved-thb").textContent = fmtTHB(homeSaved);
-      document.getElementById("ui-home-saved-rmb").textContent = fmtRMB(homeSaved);
-      document.getElementById("ui-home-target-thb").textContent = fmtTHB(homeTarget);
-      document.getElementById("ui-home-target-rmb").textContent = fmtRMB(homeTarget);
+      // Home Card (Main: RMB, Sub: THB)
+      document.getElementById("ui-home-saved-thb").textContent = fmtRMBMain(homeSaved);
+      document.getElementById("ui-home-saved-rmb").textContent = fmtTHBSub(homeSaved);
+      document.getElementById("ui-home-target-thb").textContent = fmtRMBMain(homeTarget);
+      document.getElementById("ui-home-target-rmb").textContent = fmtTHBSub(homeTarget);
       document.getElementById("ui-home-pct").textContent = homePct.toFixed(1) + "%";
       document.getElementById("ui-home-bar").style.width = homePct + "%";
+
+      // Scenario button labels in RMB
+      document.getElementById("ui-sc-cons-rate").textContent = fmtRMBCompact(20000);
+      document.getElementById("ui-sc-base-rate").textContent = fmtRMBCompact(25000);
+      document.getElementById("ui-sc-opt-rate").textContent = fmtRMBCompact(30000);
 
       // Remaining months to Dec 2028
       const now = new Date();
@@ -2622,25 +2651,27 @@
       const monthsDiff = Math.max(0, (targetDate.getFullYear() - now.getFullYear()) * 12 + (targetDate.getMonth() - now.getMonth()));
       document.getElementById("ui-months-remaining").textContent = monthsDiff;
 
-      // Projection & SVG Chart
+      // Projection & SVG Chart (Main: RMB, Sub: THB)
       const proj = computeProjection();
-      document.getElementById("ui-proj-end-thb").textContent = fmtTHB(proj.end2028Val);
-      document.getElementById("ui-proj-end-rmb").textContent = `(${fmtRMBShort(proj.end2028Val)})`;
+      document.getElementById("ui-proj-end-thb").textContent = fmtRMBMain(proj.end2028Val);
+      document.getElementById("ui-proj-end-rmb").textContent = `(${fmtTHBShort(proj.end2028Val)})`;
       document.getElementById("ui-est-completion").textContent = proj.completionMonth;
-      document.getElementById("ui-ms-house-rmb").textContent = "+" + fmtRMB(appData.houseSaleAmount);
-      document.getElementById("ui-ms-midway").textContent = `${fmtTHB(proj.dec2027Val)} (${fmtRMBShort(proj.dec2027Val)})`;
-      document.getElementById("ui-ms-goal-rmb").textContent = fmtRMB(homeTarget);
+      document.getElementById("ui-ms-house-rmb").textContent = "+" + fmtTHBSub(appData.houseSaleAmount);
+      document.getElementById("ui-ms-midway").textContent = `${fmtRMBMain(proj.dec2027Val)} (${fmtTHBShort(proj.dec2027Val)})`;
+      document.getElementById("ui-ms-goal-rmb").textContent = fmtTHBSub(homeTarget);
       renderSvgChart(proj);
 
-      // Income Engine
+      // Income Engine (Main: RMB, Sub: THB)
       const dca = Number(appData.monthlyDca) || 50000;
       const houseAmt = Number(appData.houseSaleAmount) || 1000000;
-      document.getElementById("ui-pillar-dca-thb").innerHTML = `${fmtTHB(dca)}<span style="font-size: 0.76rem; font-weight: 400; color: var(--text-muted);">${t.perMo}</span>`;
-      document.getElementById("ui-pillar-dca-rmb").textContent = fmtRMB(dca) + t.perMo;
-      document.getElementById("ui-pillar-dca-24m").textContent = fmtTHB(dca * 24);
-      document.getElementById("ui-pillar-house-thb").textContent = "+" + fmtTHB(houseAmt);
-      document.getElementById("ui-pillar-house-rmb").textContent = "+" + fmtRMB(houseAmt);
-      document.getElementById("ui-pillar-fl-rmb").textContent = `${fmtRMBShort(20000)} – ${fmtRMBShort(30000)} RMB${t.perMo}`;
+      document.getElementById("ui-pillar-dca-thb").innerHTML = `${fmtRMBMain(dca)}<span style="font-size: 0.76rem; font-weight: 400; color: var(--text-muted);">${t.perMo}</span>`;
+      document.getElementById("ui-pillar-dca-rmb").textContent = fmtTHBSub(dca) + t.perMo;
+      document.getElementById("ui-pillar-dca-24m").textContent = fmtRMBMain(dca * 24);
+      document.getElementById("ui-pillar-house-thb").textContent = "+" + fmtRMBMain(houseAmt);
+      document.getElementById("ui-pillar-house-rmb").textContent = "+" + fmtTHBSub(houseAmt);
+      document.getElementById("ui-pillar-fl-main").innerHTML = `${fmtRMBCompact(20000)} – ${fmtRMBCompact(30000)}<span style="font-size: 0.76rem; font-weight: 400; color: var(--text-muted);">${t.perMo}</span>`;
+      document.getElementById("ui-pillar-fl-rmb").textContent = `${fmtTHBShort(20000)} – ${fmtTHB(30000)} THB${t.perMo}`;
+      document.getElementById("ui-pillar-fl-24m").textContent = `${fmtRMBCompact(20000 * 24)} – ${fmtRMBCompact(30000 * 24)}`;
 
       const houseBadge = document.getElementById("ui-house-status-badge");
       if (appData.houseSaleReceived) {
@@ -2682,13 +2713,13 @@
               <strong style="font-size: 0.9rem;">${escapeHtml(fmtMonth(c.month))}</strong>
               <div class="tabular" style="font-size: 0.82rem;">
                 ${c.highlight ? `<strong style="color: var(--sage);">${escapeHtml(c.highlight)}</strong>` :
-                  `<strong style="color: var(--sage);">+${fmtTHB(added)}</strong> <span style="color: var(--text-muted);">(${fmtRMBShort(added)})</span>`}
+                  `<strong style="color: var(--sage);">+${fmtRMBMain(added)}</strong> <span style="color: var(--text-muted);">(${fmtTHBShort(added)})</span>`}
               </div>
             </div>
             ${(Number(c.dca) > 0 || Number(c.freelance) > 0) ? `
               <div class="chip-row tabular">
-                ${Number(c.dca) > 0 ? `<span class="chip">DCA: <strong>${fmtTHB(c.dca)}</strong></span>` : ""}
-                ${Number(c.freelance) > 0 ? `<span class="chip">Freelance: <strong>${fmtTHB(c.freelance)}</strong></span>` : ""}
+                ${Number(c.dca) > 0 ? `<span class="chip">DCA: <strong>${fmtRMBMain(c.dca)}</strong></span>` : ""}
+                ${Number(c.freelance) > 0 ? `<span class="chip">Freelance: <strong>${fmtRMBMain(c.freelance)}</strong></span>` : ""}
               </div>
             ` : ""}
             ${c.note ? `<p class="timeline-note">“${escapeHtml(c.note)}”</p>` : ""}
@@ -2701,7 +2732,7 @@
           <div style="min-width: 0;">
             <strong style="font-size: 0.86rem;">${escapeHtml(fmtMonth(c.month))}</strong>
             <div class="tabular" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
-              DCA ${fmtTHB(c.dca)} · Freelance ${fmtTHB(c.freelance)}
+              DCA ${fmtRMBMain(c.dca)} (${fmtTHB(c.dca)}) · Freelance ${fmtRMBMain(c.freelance)} (${fmtTHB(c.freelance)})
             </div>
             ${c.note ? `<div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; word-break: break-word;">${escapeHtml(c.note)}</div>` : ""}
           </div>
@@ -2751,11 +2782,11 @@
       });
       const net = totalIn - totalOut;
 
-      document.getElementById("ui-tx-total-in").textContent = "+" + fmtTHB(totalIn);
-      document.getElementById("ui-tx-total-in-rmb").textContent = fmtRMB(totalIn);
-      document.getElementById("ui-tx-total-out").textContent = totalOut > 0 ? "-" + fmtTHB(totalOut) : fmtTHB(0);
-      document.getElementById("ui-tx-total-out-rmb").textContent = fmtRMB(totalOut);
-      document.getElementById("ui-tx-net").textContent = (net < 0 ? "-" : "") + fmtTHB(Math.abs(net));
+      document.getElementById("ui-tx-total-in").textContent = "+" + fmtRMBMain(totalIn);
+      document.getElementById("ui-tx-total-in-rmb").textContent = fmtTHBSub(totalIn);
+      document.getElementById("ui-tx-total-out").textContent = totalOut > 0 ? "-" + fmtRMBMain(totalOut) : fmtRMBMain(0);
+      document.getElementById("ui-tx-total-out-rmb").textContent = fmtTHBSub(totalOut);
+      document.getElementById("ui-tx-net").textContent = (net < 0 ? "-" : "") + fmtRMBMain(Math.abs(net));
       document.getElementById("ui-tx-count").textContent = allTx.length;
 
       const filterFund = document.getElementById("tx-filter-fund").value;
@@ -2807,8 +2838,8 @@
             </div>
             <div class="tx-right">
               <div class="tabular">
-                <div class="tx-amount ${amtClass}">${sign}${fmtTHB(tx.amount)}</div>
-                <div style="font-size: 0.72rem; color: var(--text-muted); text-align: right;">${fmtRMBShort(tx.amount)}</div>
+                <div class="tx-amount ${amtClass}">${sign}${fmtRMBMain(tx.amount)}</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-align: right;">${fmtTHBShort(tx.amount)}</div>
               </div>
               <button type="button" class="btn btn-danger" onclick="deleteTransaction('${escapeHtml(tx.id)}')">${escapeHtml(t.btnDelete)}</button>
             </div>
