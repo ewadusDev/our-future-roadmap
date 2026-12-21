@@ -1573,30 +1573,10 @@
     <div id="view-update" class="view-section hidden">
       <div>
         <h1 class="hero-title" style="margin-top: 0;" data-i18n="updateTitle">Update & Transaction Log</h1>
-        <p class="section-sub" data-i18n="updateSub">Log transactions, edit core numbers, and export data.json to publish on GitHub</p>
+        <p class="section-sub" data-i18n="updateSub">Log transactions, inspect full history, and update core numbers</p>
       </div>
 
-      <!-- 1. Prominent Publish to GitHub (data.json) Card -->
-      <section class="card" style="background: linear-gradient(135deg, #FFFFFF 0%, #F4EFE7 100%); border-color: rgba(74, 107, 93, 0.28);">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-          <div>
-            <span class="badge badge-sage" style="margin-bottom: 8px;">GitHub / EdgeOne / Cloudflare Pages</span>
-            <h2 class="section-title" data-i18n="publishTitle">Publish to GitHub (data.json)</h2>
-            <p class="section-sub" data-i18n="publishSub">
-              Download data.json and commit it next to index.html in your repo so everyone sees your latest progress.
-            </p>
-          </div>
-        </div>
-
-        <div class="publish-actions">
-          <button type="button" class="btn btn-primary" onclick="downloadJson()" data-i18n="btnDownloadJson">Download data.json</button>
-          <button type="button" id="btn-copy-json" class="btn btn-dark" onclick="copyJson()" data-i18n="btnCopyJson">Copy JSON</button>
-          <button type="button" class="btn btn-outline" onclick="document.getElementById('import-file-input').click()" data-i18n="btnImportJson">Import data.json</button>
-          <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)" />
-        </div>
-      </section>
-
-      <!-- 2. Transaction Summary Strip -->
+      <!-- 1. Transaction Summary Strip -->
       <section class="grid-3 tabular">
         <div class="tx-summary-card">
           <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;" data-i18n="txSummaryInflow">Total Deposits</span>
@@ -1796,12 +1776,20 @@
           <label for="owner-pin-input" data-i18n="modalInputLabel">What is your favorite number?</label>
           <input type="password" inputmode="numeric" id="owner-pin-input" class="input tabular" autocomplete="off" placeholder="?" required />
         </div>
+        <div id="owner-token-saved-row" class="hidden" style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: var(--sage); background: var(--sage-light); padding: 7px 10px; border-radius: 8px;">
+          <span data-i18n="modalTokenReady">✓ GitHub Auto-Sync connected</span>
+          <button type="button" onclick="toggleTokenInput(true)" style="font-size: 0.74rem; color: var(--sage-dark); text-decoration: underline; font-weight: 600;" data-i18n="modalTokenChange">Change</button>
+        </div>
+        <div id="owner-token-field" class="field">
+          <label for="owner-gh-token" data-i18n="modalTokenLabel">GitHub Token (optional · auto-sync to GitHub)</label>
+          <input type="password" id="owner-gh-token" class="input" autocomplete="off" placeholder="github_pat_... (saved on this device only)" />
+        </div>
         <div id="owner-modal-error" class="modal-error" data-i18n="modalError">
-          Incorrect number. View-only mode remains active.
+          Incorrect number. Action cancelled.
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-outline btn-sm" onclick="closeOwnerModal()" data-i18n="modalBtnCancel">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-sm" data-i18n="modalBtnConfirm">Confirm</button>
+          <button type="submit" id="btn-owner-confirm" class="btn btn-primary btn-sm" data-i18n="modalBtnConfirm">Confirm & Save</button>
         </div>
       </form>
     </div>
@@ -1886,6 +1874,11 @@
     };
 
     const DRAFT_STORAGE_KEY = "our_future_roadmap_draft_v1";
+    const GH_TOKEN_STORAGE_KEY = "our_future_roadmap_gh_token_v1";
+    const GH_REPO_OWNER = "ewadusDev";
+    const GH_REPO_NAME = "our-future-roadmap";
+    const GH_DATA_PATH = "data.json";
+    const GH_BRANCH = "main";
 
     const ROADMAP_MONTHS = [
       "2026-12",
@@ -1963,7 +1956,7 @@
         logTitle: "Monthly Check-in Log",
         logSub: "Consistent monthly updates showing every step forward",
         updateTitle: "Update & Transaction Log",
-        updateSub: "Log transactions, edit core numbers, and export data.json to publish on GitHub",
+        updateSub: "Log transactions, inspect full history, and update core numbers",
         publishTitle: "Publish to GitHub (data.json)",
         publishSub: "Download data.json and commit it next to index.html in your repo so everyone sees your latest progress.",
         coreNumbersTitle: "Core Numbers & Settings",
@@ -2041,6 +2034,12 @@
         modalError: "Incorrect number. Action cancelled.",
         modalBtnCancel: "Cancel",
         modalBtnConfirm: "Confirm & Save",
+        modalTokenLabel: "GitHub Token (optional · auto-sync to GitHub)",
+        modalTokenReady: "✓ GitHub Auto-Sync connected",
+        modalTokenChange: "Change",
+        toastSyncing: "Syncing to GitHub...",
+        toastSyncedGitHub: "Saved & published to GitHub! Live in ~30s.",
+        toastSyncFailed: "Saved locally — GitHub sync failed (check token).",
         toastUnlocked: "Confirmed!",
         footerQuote: "Built with transparency, consistency, and care for our shared future."
       },
@@ -2100,7 +2099,7 @@
         logTitle: "每月打卡记录",
         logSub: "每月如实更新，见证共同迈出的每一步",
         updateTitle: "更新进度与交易记录",
-        updateSub: "记录每笔交易、修改核心数据，并导出 data.json 推送至 GitHub",
+        updateSub: "记录每笔交易、查看历史明细并更新核心数据",
         publishTitle: "发布到 GitHub (data.json)",
         publishSub: "下载 data.json 并放在仓库的 index.html 同级目录中提交，即可同步更新给所有人。",
         coreNumbersTitle: "核心数据与设置",
@@ -2178,6 +2177,12 @@
         modalError: "数字不正确，未保存更改。",
         modalBtnCancel: "取消",
         modalBtnConfirm: "确认并保存",
+        modalTokenLabel: "GitHub Token（选填 · 自动同步到 GitHub）",
+        modalTokenReady: "✓ 已连接 GitHub 自动同步",
+        modalTokenChange: "修改",
+        toastSyncing: "正在同步到 GitHub...",
+        toastSyncedGitHub: "已保存并自动发布到 GitHub！（约30秒生效）",
+        toastSyncFailed: "已保存到本地，但 GitHub 同步失败（请检查 Token）。",
         toastUnlocked: "确认成功！",
         footerQuote: "以透明、坚持与真心，共同规划我们的未来。"
       },
@@ -2237,7 +2242,7 @@
         logTitle: "Registro Mensal (Check-in)",
         logSub: "Atualizações mensais consistentes mostrando cada passo",
         updateTitle: "Atualizar Progresso e Transações",
-        updateSub: "Registre transações, edite números principais e exporte data.json para o GitHub",
+        updateSub: "Registre transações, consulte o histórico completo e atualize os números",
         publishTitle: "Publicar no GitHub (data.json)",
         publishSub: "Baixe o data.json e salve ao lado do index.html no repositório para publicar.",
         coreNumbersTitle: "Números Principais e Configurações",
@@ -2315,6 +2320,12 @@
         modalError: "Número incorreto. Alteração cancelada.",
         modalBtnCancel: "Cancelar",
         modalBtnConfirm: "Confirmar e Salvar",
+        modalTokenLabel: "GitHub Token (opcional · sincronização automática)",
+        modalTokenReady: "✓ Sincronização GitHub conectada",
+        modalTokenChange: "Alterar",
+        toastSyncing: "Sincronizando com o GitHub...",
+        toastSyncedGitHub: "Salvo e publicado no GitHub! Online em ~30s.",
+        toastSyncFailed: "Salvo localmente — falha ao sincronizar (verifique o token).",
         toastUnlocked: "Confirmado!",
         footerQuote: "Construído com transparência, consistência e carinho pelo nosso futuro."
       }
@@ -2423,7 +2434,7 @@
       renderAll();
     }
 
-    function persistDraft() {
+    function persistDraft(commitMessage) {
       hasLocalDraft = true;
       try {
         localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(appData));
@@ -2431,6 +2442,70 @@
         // Ignore storage quota issues
       }
       renderAll();
+
+      const token = getSavedGhToken();
+      if (token) {
+        pushDataToGitHub(token, commitMessage || "Update data.json from Our Future Roadmap");
+      }
+    }
+
+    function getSavedGhToken() {
+      try {
+        return (localStorage.getItem(GH_TOKEN_STORAGE_KEY) || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    async function pushDataToGitHub(token, commitMessage) {
+      const t = I18N[currentLang];
+      const apiUrl = `https://api.github.com/repos/${GH_REPO_OWNER}/${GH_REPO_NAME}/contents/${GH_DATA_PATH}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+      showToast(t.toastSyncing);
+      try {
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${GH_BRANCH}&t=${Date.now()}`, { headers, cache: "no-store" });
+        if (getRes.ok) {
+          const fileMeta = await getRes.json();
+          sha = fileMeta.sha;
+        }
+        const jsonStr = JSON.stringify(appData, null, 2) + "\n";
+        const body = {
+          message: commitMessage,
+          content: utf8ToBase64(jsonStr),
+          branch: GH_BRANCH
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) {
+          throw new Error("GitHub API status " + putRes.status);
+        }
+        publishedData = JSON.parse(JSON.stringify(appData));
+        hasLocalDraft = false;
+        try {
+          localStorage.removeItem(DRAFT_STORAGE_KEY);
+        } catch (e) {}
+        renderAll();
+        showToast(t.toastSyncedGitHub);
+      } catch (err) {
+        showToast(t.toastSyncFailed);
+      }
     }
 
     function resetToPublished() {
@@ -2929,8 +3004,8 @@
 
         document.getElementById("tx-amount").value = "";
         document.getElementById("tx-note").value = "";
-        persistDraft();
-        showToast(I18N[currentLang].toastTxAdded);
+        persistDraft(`Log ${type}: ${fmtTHB(amount)} (${fund})`);
+        if (!getSavedGhToken()) showToast(I18N[currentLang].toastTxAdded);
       });
     }
 
@@ -2946,21 +3021,38 @@
           }
         }
         appData.transactions = (appData.transactions || []).filter((tx) => tx.id !== id);
-        persistDraft();
-        showToast(I18N[currentLang].toastTxDeleted);
+        persistDraft("Delete transaction entry");
+        if (!getSavedGhToken()) showToast(I18N[currentLang].toastTxDeleted);
       });
     }
 
     // ========================================================================
     // 7. OWNER VERIFICATION MODAL & TAB NAVIGATION
     // ========================================================================
+    function toggleTokenInput(showInput) {
+      document.getElementById("owner-token-field").classList.toggle("hidden", !showInput);
+      document.getElementById("owner-token-saved-row").classList.toggle("hidden", showInput);
+      if (showInput) {
+        const tokenInput = document.getElementById("owner-gh-token");
+        tokenInput.value = getSavedGhToken();
+        tokenInput.focus();
+      }
+    }
+
     function requireOwnerConfirm(actionFn) {
       pendingOwnerAction = actionFn;
       const modal = document.getElementById("owner-modal");
       const input = document.getElementById("owner-pin-input");
       const err = document.getElementById("owner-modal-error");
+      const tokenInput = document.getElementById("owner-gh-token");
+      const hasToken = Boolean(getSavedGhToken());
+
       input.value = "";
+      tokenInput.value = "";
       err.classList.remove("visible");
+      document.getElementById("owner-token-field").classList.toggle("hidden", hasToken);
+      document.getElementById("owner-token-saved-row").classList.toggle("hidden", !hasToken);
+
       modal.classList.add("open");
       setTimeout(() => input.focus(), 50);
     }
@@ -2975,6 +3067,14 @@
       const input = document.getElementById("owner-pin-input");
       const err = document.getElementById("owner-modal-error");
       if (input.value.trim() === "3") {
+        const tokenFieldVisible = !document.getElementById("owner-token-field").classList.contains("hidden");
+        if (tokenFieldVisible) {
+          const newToken = document.getElementById("owner-gh-token").value.trim();
+          try {
+            if (newToken) localStorage.setItem(GH_TOKEN_STORAGE_KEY, newToken);
+            else localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+          } catch (ex) {}
+        }
         const fn = pendingOwnerAction;
         pendingOwnerAction = null;
         document.getElementById("owner-modal").classList.remove("open");
@@ -3028,8 +3128,8 @@
         appData.exchangeRate = parseFloat(document.getElementById("f-rate").value) || 5.0;
         appData.lastUpdated = document.getElementById("f-last-updated").value.trim() || "Dec 2026";
         appData.houseSaleReceived = document.getElementById("f-house-received").checked;
-        persistDraft();
-        showToast(I18N[currentLang].toastSaved);
+        persistDraft("Update core numbers & settings");
+        if (!getSavedGhToken()) showToast(I18N[currentLang].toastSaved);
       });
     }
 
@@ -3045,16 +3145,16 @@
         ];
         document.getElementById("tag-title").value = "";
         document.getElementById("tag-status").value = "";
-        persistDraft();
-        showToast(I18N[currentLang].toastSaved);
+        persistDraft("Add transparency tag");
+        if (!getSavedGhToken()) showToast(I18N[currentLang].toastSaved);
       });
     }
 
     function deleteTag(id) {
       requireOwnerConfirm(() => {
         appData.transparencyTags = (appData.transparencyTags || []).filter((t) => t.id !== id);
-        persistDraft();
-        showToast(I18N[currentLang].toastDeleted);
+        persistDraft("Delete transparency tag");
+        if (!getSavedGhToken()) showToast(I18N[currentLang].toastDeleted);
       });
     }
 
