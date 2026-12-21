@@ -1170,6 +1170,55 @@
     .toast.show {
       display: flex;
     }
+
+    /* Owner Verification Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(44, 44, 42, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 45px rgba(44, 44, 42, 0.18);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      font-weight: 600;
+      display: none;
+    }
+
+    .modal-error.visible {
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1201,8 +1250,7 @@
         <div class="header-controls">
           <nav class="nav-pills" aria-label="Main views">
             <button id="tab-roadmap" class="nav-btn active" onclick="switchTab('roadmap')" data-i18n="navRoadmap">Roadmap</button>
-            <button id="tab-transactions" class="nav-btn" onclick="switchTab('transactions')" data-i18n="navTransactions">Transactions</button>
-            <button id="tab-update" class="nav-btn" onclick="switchTab('update')" data-i18n="navUpdate">Update Progress</button>
+            <button id="tab-update" class="nav-btn" onclick="switchTab('update')" data-i18n="navUpdate">Update & Log</button>
           </nav>
 
           <!-- Desktop Language Switcher -->
@@ -1520,39 +1568,56 @@
     </div>
 
     <!-- ==================================================================== -->
-    <!-- VIEW 2: TRANSACTION LOG (ADD & INSPECT ALL TRANSACTIONS)             -->
+    <!-- VIEW 2: UPDATE PROGRESS & TRANSACTION LOG (UNIFIED EDITOR)           -->
     <!-- ==================================================================== -->
-    <div id="view-transactions" class="view-section hidden">
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
-        <div>
-          <h1 class="hero-title" style="margin-top: 0;" data-i18n="txPageTitle">Transaction Log</h1>
-          <p class="section-sub" data-i18n="txPageSub">Record every deposit or withdrawal with full history and automatic balance sync</p>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="downloadJson()" data-i18n="btnDownloadJson">Download data.json</button>
+    <div id="view-update" class="view-section hidden">
+      <div>
+        <h1 class="hero-title" style="margin-top: 0;" data-i18n="updateTitle">Update & Transaction Log</h1>
+        <p class="section-sub" data-i18n="updateSub">Log transactions, edit core numbers, and export data.json to publish on GitHub</p>
       </div>
 
-      <!-- Transaction Summary Strip -->
+      <!-- 1. Prominent Publish to GitHub (data.json) Card -->
+      <section class="card" style="background: linear-gradient(135deg, #FFFFFF 0%, #F4EFE7 100%); border-color: rgba(74, 107, 93, 0.28);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <span class="badge badge-sage" style="margin-bottom: 8px;">GitHub / EdgeOne / Cloudflare Pages</span>
+            <h2 class="section-title" data-i18n="publishTitle">Publish to GitHub (data.json)</h2>
+            <p class="section-sub" data-i18n="publishSub">
+              Download data.json and commit it next to index.html in your repo so everyone sees your latest progress.
+            </p>
+          </div>
+        </div>
+
+        <div class="publish-actions">
+          <button type="button" class="btn btn-primary" onclick="downloadJson()" data-i18n="btnDownloadJson">Download data.json</button>
+          <button type="button" id="btn-copy-json" class="btn btn-dark" onclick="copyJson()" data-i18n="btnCopyJson">Copy JSON</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('import-file-input').click()" data-i18n="btnImportJson">Import data.json</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)" />
+        </div>
+      </section>
+
+      <!-- 2. Transaction Summary Strip -->
       <section class="grid-3 tabular">
         <div class="tx-summary-card">
           <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;" data-i18n="txSummaryInflow">Total Deposits</span>
-          <strong id="ui-tx-total-in" style="font-size: 1.35rem; color: var(--sage);">+฿1,300,000</strong>
-          <span id="ui-tx-total-in-rmb" style="font-size: 0.76rem; color: var(--text-muted);">≈ ¥260,000 RMB</span>
+          <strong id="ui-tx-total-in" style="font-size: 1.35rem; color: var(--sage);">+¥260,000</strong>
+          <span id="ui-tx-total-in-rmb" style="font-size: 0.76rem; color: var(--text-muted);">≈ ฿1,300,000 THB</span>
         </div>
         <div class="tx-summary-card">
           <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;" data-i18n="txSummaryOutflow">Total Withdrawals</span>
-          <strong id="ui-tx-total-out" style="font-size: 1.35rem; color: var(--danger);">฿0</strong>
-          <span id="ui-tx-total-out-rmb" style="font-size: 0.76rem; color: var(--text-muted);">≈ ¥0 RMB</span>
+          <strong id="ui-tx-total-out" style="font-size: 1.35rem; color: var(--danger);">¥0</strong>
+          <span id="ui-tx-total-out-rmb" style="font-size: 0.76rem; color: var(--text-muted);">≈ ฿0 THB</span>
         </div>
         <div class="tx-summary-card" style="background: var(--sage-light); border-color: rgba(74, 107, 93, 0.22);">
           <span style="font-size: 0.76rem; color: var(--sage); font-weight: 600;" data-i18n="txSummaryNet">Net Logged</span>
-          <strong id="ui-tx-net" style="font-size: 1.35rem; color: var(--sage);">฿1,300,000</strong>
+          <strong id="ui-tx-net" style="font-size: 1.35rem; color: var(--sage);">¥260,000</strong>
           <span style="font-size: 0.76rem; color: var(--sage);">
             <strong id="ui-tx-count">0</strong> <span data-i18n="txCountUnit">transactions</span>
           </span>
         </div>
       </section>
 
-      <!-- Add Transaction Form -->
+      <!-- 3. Add Transaction Form -->
       <section class="card">
         <h2 class="section-title" data-i18n="txAddTitle">Add Transaction</h2>
         <p class="section-sub" data-i18n="txAddSub">Log a new deposit or withdrawal into Dowry Fund or Home Fund</p>
@@ -1608,7 +1673,7 @@
         </form>
       </section>
 
-      <!-- Transaction History List -->
+      <!-- 4. Transaction History List -->
       <section class="card">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
           <div>
@@ -1633,38 +1698,8 @@
 
         <div id="ui-tx-list" class="tx-list"></div>
       </section>
-    </div>
 
-    <!-- ==================================================================== -->
-    <!-- VIEW 3: UPDATE PROGRESS (EDITOR + GITHUB data.json WORKFLOW)         -->
-    <!-- ==================================================================== -->
-    <div id="view-update" class="view-section hidden">
-      <div>
-        <h1 class="hero-title" style="margin-top: 0;" data-i18n="updateTitle">Update Progress</h1>
-        <p class="section-sub" data-i18n="updateSub">Edit numbers, log a monthly check-in, and export data.json to publish on GitHub</p>
-      </div>
-
-      <!-- 1. Prominent Publish to GitHub (data.json) Card -->
-      <section class="card" style="background: linear-gradient(135deg, #FFFFFF 0%, #F4EFE7 100%); border-color: rgba(74, 107, 93, 0.28);">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-          <div>
-            <span class="badge badge-sage" style="margin-bottom: 8px;">GitHub / EdgeOne / Cloudflare Pages</span>
-            <h2 class="section-title" data-i18n="publishTitle">Publish to GitHub (data.json)</h2>
-            <p class="section-sub" data-i18n="publishSub">
-              Download data.json and commit it next to index.html in your repo so everyone sees your latest progress.
-            </p>
-          </div>
-        </div>
-
-        <div class="publish-actions">
-          <button type="button" class="btn btn-primary" onclick="downloadJson()" data-i18n="btnDownloadJson">Download data.json</button>
-          <button type="button" id="btn-copy-json" class="btn btn-dark" onclick="copyJson()" data-i18n="btnCopyJson">Copy JSON</button>
-          <button type="button" class="btn btn-outline" onclick="document.getElementById('import-file-input').click()" data-i18n="btnImportJson">Import data.json</button>
-          <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)" />
-        </div>
-      </section>
-
-      <!-- 2. Editable Core Numbers -->
+      <!-- 5. Editable Core Numbers -->
       <section class="card">
         <h2 class="section-title" data-i18n="coreNumbersTitle">Core Numbers & Settings</h2>
         <p class="section-sub" data-i18n="coreNumbersSub">Changes save immediately to your local draft</p>
@@ -1724,46 +1759,7 @@
         </form>
       </section>
 
-      <!-- 3. Add Monthly Check-in + Manage Existing Check-ins -->
-      <section class="grid-2">
-        <div class="card">
-          <h2 class="section-title" data-i18n="addCheckinTitle">Add Monthly Check-in</h2>
-          <form id="form-checkin" class="form-grid" style="grid-template-columns: 1fr;" onsubmit="addCheckin(event)">
-            <div class="field">
-              <label for="ci-month" data-i18n="lblMonth">Month</label>
-              <input type="month" id="ci-month" class="input tabular" value="2027-01" required />
-            </div>
-            <div class="form-grid" style="margin-top: 0;">
-              <div class="field">
-                <label for="ci-dca" data-i18n="lblDcaAmt">DCA (THB)</label>
-                <input type="number" id="ci-dca" class="input tabular" value="50000" min="0" step="1000" />
-              </div>
-              <div class="field">
-                <label for="ci-freelance" data-i18n="lblFreelanceAmt">Freelance (THB)</label>
-                <input type="number" id="ci-freelance" class="input tabular" value="25000" min="0" step="1000" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="ci-note" data-i18n="lblNote">Short Note (optional)</label>
-              <input type="text" id="ci-note" class="input" placeholder="Consistent step forward this month..." />
-            </div>
-            <label class="checkbox-row">
-              <input type="checkbox" id="ci-autoadd" checked />
-              <span data-i18n="lblAutoAdd">Auto-add DCA + Freelance to Home Fund Saved</span>
-            </label>
-            <div>
-              <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="btnAddCheckin">Add Check-in</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2 class="section-title" data-i18n="manageCheckinsTitle">Existing Check-ins</h2>
-          <div id="ui-manage-checkins" style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;"></div>
-        </div>
-      </section>
-
-      <!-- 4. Manage Transparency Tags -->
+      <!-- 6. Manage Transparency Tags -->
       <section class="card">
         <h2 class="section-title" data-i18n="manageTagsTitle">Manage Transparency Tags</h2>
         <form id="form-tag" class="form-grid" onsubmit="addTag(event)">
@@ -1784,6 +1780,32 @@
       </section>
     </div>
   </main>
+
+  <!-- Owner Verification Modal -->
+  <div id="owner-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title" onclick="if(event.target === this) closeOwnerModal()">
+    <div class="modal-card">
+      <div>
+        <span class="badge badge-gold" style="margin-bottom: 8px;" data-i18n="modalBadge">Owner Check</span>
+        <h2 id="owner-modal-title" class="section-title" style="font-size: 1.25rem;" data-i18n="modalTitle">What is your favorite number?</h2>
+        <p class="section-sub" style="margin-top: 6px;" data-i18n="modalDesc">
+          Please enter the number to confirm before saving this change.
+        </p>
+      </div>
+      <form id="form-owner-confirm" onsubmit="confirmOwnerPin(event)" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="field">
+          <label for="owner-pin-input" data-i18n="modalInputLabel">What is your favorite number?</label>
+          <input type="password" inputmode="numeric" id="owner-pin-input" class="input tabular" autocomplete="off" placeholder="?" required />
+        </div>
+        <div id="owner-modal-error" class="modal-error" data-i18n="modalError">
+          Incorrect number. View-only mode remains active.
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeOwnerModal()" data-i18n="modalBtnCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="modalBtnConfirm">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <footer>
     <div class="container" data-i18n="footerQuote">
@@ -1879,6 +1901,7 @@
     let currentLang = "en";
     let currentTab = "roadmap";
     let currentScenario = "base"; // 'conservative' | 'base' | 'optimistic'
+    let pendingOwnerAction = null;
 
     // ========================================================================
     // 2. TRANSLATIONS (EN / 中文 / Português)
@@ -1888,8 +1911,7 @@
         brandTitle: "Our Future Roadmap",
         heroSubtitle: "Step by step, month by month — building our future with clarity and consistency.",
         navRoadmap: "Roadmap",
-        navTransactions: "Transactions",
-        navUpdate: "Update Progress",
+        navUpdate: "Update & Log",
         draftBannerText: "Viewing local draft — download data.json and push to GitHub to publish.",
         btnDownloadJson: "Download data.json",
         btnCopyJson: "Copy JSON",
@@ -1940,8 +1962,8 @@
         transSub: "Clear overview of where each fund is held — liquid, safe, and ready",
         logTitle: "Monthly Check-in Log",
         logSub: "Consistent monthly updates showing every step forward",
-        updateTitle: "Update Progress",
-        updateSub: "Edit numbers, log a monthly check-in, and export data.json to publish on GitHub",
+        updateTitle: "Update & Transaction Log",
+        updateSub: "Log transactions, edit core numbers, and export data.json to publish on GitHub",
         publishTitle: "Publish to GitHub (data.json)",
         publishSub: "Download data.json and commit it next to index.html in your repo so everyone sees your latest progress.",
         coreNumbersTitle: "Core Numbers & Settings",
@@ -2012,14 +2034,21 @@
         txSyncedBadge: "Synced",
         toastTxAdded: "Transaction recorded to local draft.",
         toastTxDeleted: "Transaction deleted.",
+        modalBadge: "Owner Check",
+        modalTitle: "What is your favorite number?",
+        modalDesc: "Please enter the number to confirm before saving this change.",
+        modalInputLabel: "What is your favorite number?",
+        modalError: "Incorrect number. Action cancelled.",
+        modalBtnCancel: "Cancel",
+        modalBtnConfirm: "Confirm & Save",
+        toastUnlocked: "Confirmed!",
         footerQuote: "Built with transparency, consistency, and care for our shared future."
       },
       zh: {
         brandTitle: "我们的未来路线图",
         heroSubtitle: "一步一个脚印，每月稳步前行——清晰、坚定地规划我们的未来。",
         navRoadmap: "进度总览",
-        navTransactions: "交易记录",
-        navUpdate: "更新进度",
+        navUpdate: "更新与记录",
         draftBannerText: "当前为本地草稿 — 请下载 data.json 并推送到 GitHub 以正式发布。",
         btnDownloadJson: "下载 data.json",
         btnCopyJson: "复制 JSON",
@@ -2070,8 +2099,8 @@
         transSub: "清晰展示每笔资金的存放方式——安全、灵活、随时可用",
         logTitle: "每月打卡记录",
         logSub: "每月如实更新，见证共同迈出的每一步",
-        updateTitle: "更新进度",
-        updateSub: "修改数据、添加月度打卡，并导出 data.json 推送至 GitHub",
+        updateTitle: "更新进度与交易记录",
+        updateSub: "记录每笔交易、修改核心数据，并导出 data.json 推送至 GitHub",
         publishTitle: "发布到 GitHub (data.json)",
         publishSub: "下载 data.json 并放在仓库的 index.html 同级目录中提交，即可同步更新给所有人。",
         coreNumbersTitle: "核心数据与设置",
@@ -2142,14 +2171,21 @@
         txSyncedBadge: "已同步余额",
         toastTxAdded: "已添加交易记录到本地草稿。",
         toastTxDeleted: "已删除该笔交易记录。",
+        modalBadge: "身份确认",
+        modalTitle: "你最喜欢的数字是什么？",
+        modalDesc: "保存此更改前，请输入数字进行确认。",
+        modalInputLabel: "你最喜欢的数字是什么？",
+        modalError: "数字不正确，未保存更改。",
+        modalBtnCancel: "取消",
+        modalBtnConfirm: "确认并保存",
+        toastUnlocked: "确认成功！",
         footerQuote: "以透明、坚持与真心，共同规划我们的未来。"
       },
       pt: {
         brandTitle: "Nosso Plano de Futuro",
         heroSubtitle: "Passo a passo, mês após mês — construindo nosso futuro com clareza e consistência.",
         navRoadmap: "Painel",
-        navTransactions: "Transações",
-        navUpdate: "Atualizar",
+        navUpdate: "Atualizar & Log",
         draftBannerText: "Visualizando rascunho local — baixe data.json e envie ao GitHub para publicar.",
         btnDownloadJson: "Baixar data.json",
         btnCopyJson: "Copiar JSON",
@@ -2200,8 +2236,8 @@
         transSub: "Visão clara de onde cada fundo está guardado — líquido, seguro e pronto",
         logTitle: "Registro Mensal (Check-in)",
         logSub: "Atualizações mensais consistentes mostrando cada passo",
-        updateTitle: "Atualizar Progresso",
-        updateSub: "Edite valores, registre o check-in mensal e exporte data.json para o GitHub",
+        updateTitle: "Atualizar Progresso e Transações",
+        updateSub: "Registre transações, edite números principais e exporte data.json para o GitHub",
         publishTitle: "Publicar no GitHub (data.json)",
         publishSub: "Baixe o data.json e salve ao lado do index.html no repositório para publicar.",
         coreNumbersTitle: "Números Principais e Configurações",
@@ -2272,6 +2308,14 @@
         txSyncedBadge: "Sincronizado",
         toastTxAdded: "Transação salva no rascunho local.",
         toastTxDeleted: "Transação removida.",
+        modalBadge: "Verificação",
+        modalTitle: "Qual é o seu número favorito?",
+        modalDesc: "Digite o número para confirmar antes de salvar esta alteração.",
+        modalInputLabel: "Qual é o seu número favorito?",
+        modalError: "Número incorreto. Alteração cancelada.",
+        modalBtnCancel: "Cancelar",
+        modalBtnConfirm: "Confirmar e Salvar",
+        toastUnlocked: "Confirmado!",
         footerQuote: "Construído com transparência, consistência e carinho pelo nosso futuro."
       }
     };
@@ -2701,44 +2745,36 @@
         </div>
       `).join("");
 
-      // Monthly Check-in Log (Timeline + Editor)
-      const sortedCheckins = [...(appData.checkins || [])].sort((a, b) => (b.month || "").localeCompare(a.month || ""));
-      document.getElementById("ui-timeline").innerHTML = sortedCheckins.map((c) => {
-        const added = (Number(c.dca) || 0) + (Number(c.freelance) || 0);
-        const isGold = c.month === "2026-12";
+      // Activity Timeline on Roadmap (Unified from Transactions)
+      const sortedTx = [...(appData.transactions || [])].sort((a, b) => {
+        const d = (b.date || "").localeCompare(a.date || "");
+        if (d !== 0) return d;
+        return (b.createdAt || "").localeCompare(a.createdAt || "");
+      });
+      document.getElementById("ui-timeline").innerHTML = sortedTx.map((tx) => {
+        const isWithdrawal = tx.type === "withdrawal";
+        const isGold = tx.fund === "home";
+        const sign = isWithdrawal ? "-" : "+";
+        const amtColor = isWithdrawal ? "var(--danger)" : "var(--sage)";
+        const fundLabel = tx.fund === "dowry" ? t.dowryTitle : t.homeTitle;
         return `
           <div class="timeline-item">
             <span class="timeline-dot ${isGold ? "gold" : ""}"></span>
             <div class="timeline-top">
-              <strong style="font-size: 0.9rem;">${escapeHtml(fmtMonth(c.month))}</strong>
-              <div class="tabular" style="font-size: 0.82rem;">
-                ${c.highlight ? `<strong style="color: var(--sage);">${escapeHtml(c.highlight)}</strong>` :
-                  `<strong style="color: var(--sage);">+${fmtRMBMain(added)}</strong> <span style="color: var(--text-muted);">(${fmtTHBShort(added)})</span>`}
+              <strong class="tabular" style="font-size: 0.9rem;">${escapeHtml(tx.date || "")}</strong>
+              <div class="tabular" style="font-size: 0.84rem;">
+                <strong style="color: ${amtColor};">${sign}${fmtRMBMain(tx.amount)}</strong>
+                <span style="color: var(--text-muted);">(${fmtTHBShort(tx.amount)})</span>
               </div>
             </div>
-            ${(Number(c.dca) > 0 || Number(c.freelance) > 0) ? `
-              <div class="chip-row tabular">
-                ${Number(c.dca) > 0 ? `<span class="chip">DCA: <strong>${fmtRMBMain(c.dca)}</strong></span>` : ""}
-                ${Number(c.freelance) > 0 ? `<span class="chip">Freelance: <strong>${fmtRMBMain(c.freelance)}</strong></span>` : ""}
-              </div>
-            ` : ""}
-            ${c.note ? `<p class="timeline-note">“${escapeHtml(c.note)}”</p>` : ""}
+            <div class="chip-row">
+              <span class="chip">${escapeHtml(fundLabel)}</span>
+              <span class="chip">${escapeHtml(getCategoryLabel(tx.category))}</span>
+            </div>
+            ${tx.note ? `<p class="timeline-note">“${escapeHtml(tx.note)}”</p>` : ""}
           </div>
         `;
       }).join("");
-
-      document.getElementById("ui-manage-checkins").innerHTML = sortedCheckins.map((c) => `
-        <div class="manage-row">
-          <div style="min-width: 0;">
-            <strong style="font-size: 0.86rem;">${escapeHtml(fmtMonth(c.month))}</strong>
-            <div class="tabular" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
-              DCA ${fmtRMBMain(c.dca)} (${fmtTHB(c.dca)}) · Freelance ${fmtRMBMain(c.freelance)} (${fmtTHB(c.freelance)})
-            </div>
-            ${c.note ? `<div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; word-break: break-word;">${escapeHtml(c.note)}</div>` : ""}
-          </div>
-          <button type="button" class="btn btn-danger" onclick="deleteCheckin('${escapeHtml(c.id)}')">${t.btnDelete}</button>
-        </div>
-      `).join("");
 
       // Sync Update Form Inputs
       document.getElementById("f-dowry-saved").value = dowrySaved;
@@ -2860,70 +2896,108 @@
 
       if (amount <= 0) return;
 
-      const entry = {
-        id: "tx-" + date + "-" + Date.now(),
-        date,
-        fund,
-        type,
-        category,
-        amount,
-        note,
-        appliedToBalance: autoUpdate,
-        createdAt: new Date().toISOString()
-      };
+      requireOwnerConfirm(() => {
+        const entry = {
+          id: "tx-" + date + "-" + Date.now(),
+          date,
+          fund,
+          type,
+          category,
+          amount,
+          note,
+          appliedToBalance: autoUpdate,
+          createdAt: new Date().toISOString()
+        };
 
-      appData.transactions = [entry, ...(appData.transactions || [])];
+        appData.transactions = [entry, ...(appData.transactions || [])];
 
-      if (autoUpdate) {
-        const delta = type === "withdrawal" ? -amount : amount;
-        if (fund === "dowry") {
-          appData.dowrySaved = Math.max(0, (Number(appData.dowrySaved) || 0) + delta);
-        } else {
-          appData.homeSaved = Math.max(0, (Number(appData.homeSaved) || 0) + delta);
+        if (autoUpdate) {
+          const delta = type === "withdrawal" ? -amount : amount;
+          if (fund === "dowry") {
+            appData.dowrySaved = Math.max(0, (Number(appData.dowrySaved) || 0) + delta);
+          } else {
+            appData.homeSaved = Math.max(0, (Number(appData.homeSaved) || 0) + delta);
+          }
+          if (category === "house_sale" && type === "deposit") {
+            appData.houseSaleReceived = true;
+          }
         }
-        if (category === "house_sale" && type === "deposit") {
-          appData.houseSaleReceived = true;
+
+        if (date.length >= 7) {
+          appData.lastUpdated = fmtMonth(date.slice(0, 7));
         }
-      }
 
-      if (date.length >= 7) {
-        appData.lastUpdated = fmtMonth(date.slice(0, 7));
-      }
-
-      document.getElementById("tx-amount").value = "";
-      document.getElementById("tx-note").value = "";
-      persistDraft();
-      showToast(I18N[currentLang].toastTxAdded);
+        document.getElementById("tx-amount").value = "";
+        document.getElementById("tx-note").value = "";
+        persistDraft();
+        showToast(I18N[currentLang].toastTxAdded);
+      });
     }
 
     function deleteTransaction(id) {
-      const targetTx = (appData.transactions || []).find((tx) => tx.id === id);
-      if (targetTx && targetTx.appliedToBalance) {
-        const reverseDelta = targetTx.type === "withdrawal" ? (Number(targetTx.amount) || 0) : -(Number(targetTx.amount) || 0);
-        if (targetTx.fund === "dowry") {
-          appData.dowrySaved = Math.max(0, (Number(appData.dowrySaved) || 0) + reverseDelta);
-        } else {
-          appData.homeSaved = Math.max(0, (Number(appData.homeSaved) || 0) + reverseDelta);
+      requireOwnerConfirm(() => {
+        const targetTx = (appData.transactions || []).find((tx) => tx.id === id);
+        if (targetTx && targetTx.appliedToBalance) {
+          const reverseDelta = targetTx.type === "withdrawal" ? (Number(targetTx.amount) || 0) : -(Number(targetTx.amount) || 0);
+          if (targetTx.fund === "dowry") {
+            appData.dowrySaved = Math.max(0, (Number(appData.dowrySaved) || 0) + reverseDelta);
+          } else {
+            appData.homeSaved = Math.max(0, (Number(appData.homeSaved) || 0) + reverseDelta);
+          }
         }
-      }
-      appData.transactions = (appData.transactions || []).filter((tx) => tx.id !== id);
-      persistDraft();
-      showToast(I18N[currentLang].toastTxDeleted);
+        appData.transactions = (appData.transactions || []).filter((tx) => tx.id !== id);
+        persistDraft();
+        showToast(I18N[currentLang].toastTxDeleted);
+      });
     }
 
     // ========================================================================
-    // 7. USER INTERACTIONS & GITHUB JSON WORKFLOW
+    // 7. OWNER VERIFICATION MODAL & TAB NAVIGATION
     // ========================================================================
+    function requireOwnerConfirm(actionFn) {
+      pendingOwnerAction = actionFn;
+      const modal = document.getElementById("owner-modal");
+      const input = document.getElementById("owner-pin-input");
+      const err = document.getElementById("owner-modal-error");
+      input.value = "";
+      err.classList.remove("visible");
+      modal.classList.add("open");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeOwnerModal() {
+      pendingOwnerAction = null;
+      document.getElementById("owner-modal").classList.remove("open");
+    }
+
+    function confirmOwnerPin(e) {
+      e.preventDefault();
+      const input = document.getElementById("owner-pin-input");
+      const err = document.getElementById("owner-modal-error");
+      if (input.value.trim() === "3") {
+        const fn = pendingOwnerAction;
+        pendingOwnerAction = null;
+        document.getElementById("owner-modal").classList.remove("open");
+        if (typeof fn === "function") fn();
+      } else {
+        err.classList.add("visible");
+        input.value = "";
+        input.focus();
+      }
+    }
+
     function switchTab(tab) {
       currentTab = tab;
       document.getElementById("view-roadmap").classList.toggle("hidden", tab !== "roadmap");
-      document.getElementById("view-transactions").classList.toggle("hidden", tab !== "transactions");
       document.getElementById("view-update").classList.toggle("hidden", tab !== "update");
       document.getElementById("tab-roadmap").classList.toggle("active", tab === "roadmap");
-      document.getElementById("tab-transactions").classList.toggle("active", tab === "transactions");
       document.getElementById("tab-update").classList.toggle("active", tab === "update");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeOwnerModal();
+    });
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -2944,84 +3018,19 @@
 
     function saveCoreNumbers(e) {
       e.preventDefault();
-      appData.dowrySaved = Number(document.getElementById("f-dowry-saved").value) || 0;
-      appData.dowryTarget = Number(document.getElementById("f-dowry-target").value) || 1000000;
-      appData.homeSaved = Number(document.getElementById("f-home-saved").value) || 0;
-      appData.homeTarget = Number(document.getElementById("f-home-target").value) || 3000000;
-      appData.monthlyDca = Number(document.getElementById("f-dca").value) || 50000;
-      appData.houseSaleAmount = Number(document.getElementById("f-house-amt").value) || 1000000;
-      appData.exchangeRate = parseFloat(document.getElementById("f-rate").value) || 5.0;
-      appData.lastUpdated = document.getElementById("f-last-updated").value.trim() || "Dec 2026";
-      appData.houseSaleReceived = document.getElementById("f-house-received").checked;
-      persistDraft();
-      showToast(I18N[currentLang].toastSaved);
-    }
-
-    function addCheckin(e) {
-      e.preventDefault();
-      const month = document.getElementById("ci-month").value;
-      const dca = Number(document.getElementById("ci-dca").value) || 0;
-      const freelance = Number(document.getElementById("ci-freelance").value) || 0;
-      const note = document.getElementById("ci-note").value.trim();
-      const autoAdd = document.getElementById("ci-autoadd").checked;
-
-      const entry = {
-        id: "ci-" + month + "-" + Date.now(),
-        month,
-        dca,
-        freelance,
-        note: note || "Consistent monthly step forward."
-      };
-
-      appData.checkins = [entry, ...(appData.checkins || [])];
-      appData.lastUpdated = fmtMonth(month);
-      if (autoAdd) {
-        appData.homeSaved = (Number(appData.homeSaved) || 0) + dca + freelance;
-      }
-
-      // Also log corresponding entries in Transaction Log
-      const txDate = month ? `${month}-01` : new Date().toISOString().slice(0, 10);
-      const nowIso = new Date().toISOString();
-      const newTxs = [];
-      if (dca > 0) {
-        newTxs.push({
-          id: "tx-ci-dca-" + Date.now(),
-          date: txDate,
-          fund: "home",
-          type: "deposit",
-          category: "dca",
-          amount: dca,
-          note: note || `Monthly check-in (${fmtMonth(month)})`,
-          appliedToBalance: autoAdd,
-          createdAt: nowIso
-        });
-      }
-      if (freelance > 0) {
-        newTxs.push({
-          id: "tx-ci-fl-" + (Date.now() + 1),
-          date: txDate,
-          fund: "home",
-          type: "deposit",
-          category: "freelance",
-          amount: freelance,
-          note: note || `Monthly check-in (${fmtMonth(month)})`,
-          appliedToBalance: autoAdd,
-          createdAt: nowIso
-        });
-      }
-      if (newTxs.length > 0) {
-        appData.transactions = [...newTxs, ...(appData.transactions || [])];
-      }
-
-      document.getElementById("ci-note").value = "";
-      persistDraft();
-      showToast(I18N[currentLang].toastSaved);
-    }
-
-    function deleteCheckin(id) {
-      appData.checkins = (appData.checkins || []).filter((c) => c.id !== id);
-      persistDraft();
-      showToast(I18N[currentLang].toastDeleted);
+      requireOwnerConfirm(() => {
+        appData.dowrySaved = Number(document.getElementById("f-dowry-saved").value) || 0;
+        appData.dowryTarget = Number(document.getElementById("f-dowry-target").value) || 1000000;
+        appData.homeSaved = Number(document.getElementById("f-home-saved").value) || 0;
+        appData.homeTarget = Number(document.getElementById("f-home-target").value) || 3000000;
+        appData.monthlyDca = Number(document.getElementById("f-dca").value) || 50000;
+        appData.houseSaleAmount = Number(document.getElementById("f-house-amt").value) || 1000000;
+        appData.exchangeRate = parseFloat(document.getElementById("f-rate").value) || 5.0;
+        appData.lastUpdated = document.getElementById("f-last-updated").value.trim() || "Dec 2026";
+        appData.houseSaleReceived = document.getElementById("f-house-received").checked;
+        persistDraft();
+        showToast(I18N[currentLang].toastSaved);
+      });
     }
 
     function addTag(e) {
@@ -3029,20 +3038,24 @@
       const title = document.getElementById("tag-title").value.trim();
       const status = document.getElementById("tag-status").value.trim();
       if (!title || !status) return;
-      appData.transparencyTags = [
-        ...(appData.transparencyTags || []),
-        { id: "tag-" + Date.now(), title, status }
-      ];
-      document.getElementById("tag-title").value = "";
-      document.getElementById("tag-status").value = "";
-      persistDraft();
-      showToast(I18N[currentLang].toastSaved);
+      requireOwnerConfirm(() => {
+        appData.transparencyTags = [
+          ...(appData.transparencyTags || []),
+          { id: "tag-" + Date.now(), title, status }
+        ];
+        document.getElementById("tag-title").value = "";
+        document.getElementById("tag-status").value = "";
+        persistDraft();
+        showToast(I18N[currentLang].toastSaved);
+      });
     }
 
     function deleteTag(id) {
-      appData.transparencyTags = (appData.transparencyTags || []).filter((t) => t.id !== id);
-      persistDraft();
-      showToast(I18N[currentLang].toastDeleted);
+      requireOwnerConfirm(() => {
+        appData.transparencyTags = (appData.transparencyTags || []).filter((t) => t.id !== id);
+        persistDraft();
+        showToast(I18N[currentLang].toastDeleted);
+      });
     }
 
     function downloadJson() {
