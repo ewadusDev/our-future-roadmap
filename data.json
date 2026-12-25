@@ -45,17 +45,6 @@
   ],
   "transactions": [
     {
-      "id": "tx-2026-12-25-1798181870462",
-      "date": "2026-12-25",
-      "fund": "home",
-      "type": "deposit",
-      "category": "bonus",
-      "amount": 100000,
-      "note": "",
-      "appliedToBalance": false,
-      "createdAt": "2026-12-25T06:57:50.462Z"
-    },
-    {
       "id": "tx-init-home-2026-12",
       "date": "2026-12-01",
       "fund": "home",
