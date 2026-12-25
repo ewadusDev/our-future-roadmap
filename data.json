@@ -3,7 +3,7 @@
   "exchangeRate": 5,
   "dowrySaved": 1000000,
   "dowryTarget": 1000000,
-  "homeSaved": 325000,
+  "homeSaved": 425000,
   "homeTarget": 3000000,
   "monthlyDca": 50000,
   "houseSaleAmount": 1000000,
@@ -44,6 +44,17 @@
     }
   ],
   "transactions": [
+    {
+      "id": "tx-2026-12-25-1798182217905",
+      "date": "2026-12-25",
+      "fund": "home",
+      "type": "deposit",
+      "category": "bonus",
+      "amount": 100000,
+      "note": "",
+      "appliedToBalance": true,
+      "createdAt": "2026-12-25T07:03:37.905Z"
+    },
     {
       "id": "tx-2026-12-25-1798182204992",
       "date": "2026-12-25",
